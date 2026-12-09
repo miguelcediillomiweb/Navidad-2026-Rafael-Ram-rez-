@@ -1,0 +1,12 @@
+#esferas{margin-top:34px}
+#esferas h3{margin:0 0 8px;font-size:24px;line-height:1.15;color:var(--oro)}
+#esf{display:flex;flex-direction:column;margin:0 -16px;overflow:hidden}
+.es{display:block;width:84px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.es+.es{margin-top:-24px}
+.es.d{margin-left:auto;transform-origin:70% 18%}
+.es.i{margin-right:auto;transform-origin:30% 18%}
+.es.i img{transform:scaleX(-1)}
+.es img{display:block;width:100%;height:auto;transition:filter .4s}
+.es.vis img{filter:drop-shadow(0 0 10px rgba(246,196,83,.9))}
+.es.sw{animation:bal .8s ease-in-out}
+@keyframes bal{25%{transform:rotate(-12deg)}55%{transform:rotate(9deg)}80%{transform:rotate(-4deg)}}

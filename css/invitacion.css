@@ -57,3 +57,17 @@
   font-variant-numeric:tabular-nums;
   text-shadow:0 0 12px rgba(217,156,59,.35);
 }
+
+/* Nube animada del Grinch y firma final con el mismo lenguaje LED de bienvenida */
+#fin{align-items:center;gap:8px;margin-top:44px}
+#fin img{width:112px;filter:drop-shadow(0 0 8px rgba(69,220,111,.25))}
+#fin .bub.nube{position:relative;align-self:center;margin:0 10px 0 0;border:2px solid #e7f3e9;border-radius:28px;background:linear-gradient(145deg,#fff 0%,#e8f4f0 100%);color:#17251c;box-shadow:0 0 16px rgba(255,255,255,.28);animation:nubeFlota 3s ease-in-out infinite}
+#fin .bub.nube:before{content:"";position:absolute;left:-13px;bottom:24px;width:22px;height:22px;background:#eef6f0;border-left:2px solid #e7f3e9;border-bottom:2px solid #e7f3e9;transform:rotate(45deg)}
+#fin .bub.nube:after{content:"";position:absolute;right:22px;top:-10px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:-18px 3px 0 3px #fff,0 0 8px rgba(255,255,255,.6)}
+#fin .bub.nube p{position:relative;z-index:1;color:#17251c}
+#fin .bub.nube p.fd{color:#176b36;text-shadow:0 0 5px #a7f2bb,0 0 12px #71d98e}
+#copyright{margin:38px -16px 0;padding:22px 12px 28px;text-align:center;border-top:1px solid rgba(246,196,83,.35);background:linear-gradient(180deg,rgba(0,0,0,.1),rgba(9,24,16,.8))}
+#copyright p{margin:5px 0;font-size:13px;color:#d8d0bb}
+#copyright p:first-child{font-size:clamp(22px,6vw,29px);color:#fff;text-shadow:0 0 6px #fff,0 0 13px #f6c453,0 0 24px #f6c453;animation:copyrightLED 2s ease-in-out infinite alternate}
+@keyframes copyrightLED{to{text-shadow:0 0 10px #fff,0 0 20px #f6c453,0 0 34px #f6c453}}
+@keyframes nubeFlota{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}

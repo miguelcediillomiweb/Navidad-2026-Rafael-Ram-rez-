@@ -1,0 +1,10 @@
+.bt{display:block;width:100%;margin-top:9px;padding:12px 14px;border:0;border-radius:12px;font:600 16px system-ui,sans-serif;text-align:left;cursor:pointer;background:var(--oro);color:#1a1200}
+.bt.v{background:transparent;color:var(--crema);border:2px solid #3bd16f}
+.bt.c{text-align:center;margin-top:16px}
+#pop{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.78)}
+#pop.on{display:flex}
+#pc{width:100%;max-width:340px;background:#10161c;border:1px solid var(--oro);border-radius:18px;padding:24px;text-align:center;box-shadow:0 0 30px rgba(246,196,83,.25)}
+#pc h3{margin:0 0 8px;font-size:30px;color:var(--oro)}
+#pc p{margin:0;font-size:17px;line-height:1.5}
+.tk{margin-top:16px;border:2px dashed var(--oro);border-radius:12px;padding:12px;text-align:left;font-size:15px;line-height:1.6}
+.tk strong{display:block;color:var(--oro);font-size:17px}

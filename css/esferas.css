@@ -10,3 +10,9 @@
 .es.vis img{filter:drop-shadow(0 0 10px rgba(246,196,83,.9))}
 .es.sw{animation:bal .8s ease-in-out}
 @keyframes bal{25%{transform:rotate(-12deg)}55%{transform:rotate(9deg)}80%{transform:rotate(-4deg)}}
+
+#actividad-actual{margin:14px auto 0;max-width:440px;min-height:0;padding:0;text-align:center;color:#ffe8a6}
+#actividad-actual.encendida{padding:16px 12px;border:1px solid rgba(246,196,83,.7);border-radius:14px;background:rgba(0,0,0,.72);box-shadow:0 0 18px rgba(246,196,83,.24)}
+.led-numero{font-size:14px;letter-spacing:.3em;color:#f6c453;text-shadow:0 0 8px #f6c453}
+.led-titulo{margin-top:5px;font-size:clamp(22px,6vw,30px);font-weight:800;letter-spacing:.05em;color:#fff;text-shadow:0 0 5px #fff,0 0 12px #f6c453,0 0 22px #f6c453}
+.led-detalle{margin-top:5px;font-size:clamp(17px,4.5vw,22px);font-weight:700;letter-spacing:.08em;color:#ffe6a0;text-shadow:0 0 7px #ffbf38,0 0 15px #ffbf38}

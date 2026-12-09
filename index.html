@@ -6,7 +6,8 @@
 <title>Encendida del árbol · Escuela Rafael Ramírez</title>
 <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/base.css">
-<link rel="stylesheet" href="css/enchufe.css">
+<link rel="stylesheet" href="css/boton.css">
+<link rel="stylesheet" href="css/arbol.css">
 <link rel="stylesheet" href="css/luces.css">
 <link rel="stylesheet" href="css/invitacion.css">
 <link rel="stylesheet" href="css/esferas.css">
@@ -14,32 +15,28 @@
 <link rel="stylesheet" href="css/acciones.css">
 </head>
 <body>
+
+<!-- PANTALLA 1: botón de encendido + árbol -->
 <div id="s1">
-  <h1 class="fd">Conecta el cable para encender la Navidad</h1>
-  <p>Arrastra el enchufe hasta el contacto</p>
-  <svg id="sv" viewBox="0 0 360 560" aria-label="Enchufe y contacto">
-    <path id="cb" d="" fill="none" stroke="#d9d9d9" stroke-width="5" stroke-linecap="round"/>
-    <g>
-      <rect x="56" y="408" width="10" height="34" rx="4" fill="#7a1f1f"/><rect x="76" y="408" width="10" height="34" rx="4" fill="#7a1f1f"/>
-      <rect x="46" y="350" width="50" height="64" rx="14" fill="#2e7d32"/><rect x="46" y="378" width="50" height="7" fill="#f6c453"/>
-      <circle cx="71" cy="326" r="24" fill="#f2c9a0"/>
-      <circle cx="47" cy="328" r="6" fill="#f2c9a0"/><circle cx="95" cy="328" r="6" fill="#f2c9a0"/>
-      <polygon points="45,320 97,320 71,270" fill="#c62828"/><rect x="43" y="316" width="56" height="9" rx="4" fill="#fff"/><circle cx="71" cy="268" r="8" fill="#fff"/>
-      <circle cx="62" cy="330" r="2.5" fill="#222"/><circle cx="80" cy="330" r="2.5" fill="#222"/>
-      <path d="M62 340 Q71 348 80 340" fill="none" stroke="#a33" stroke-width="2.5" stroke-linecap="round"/>
-      <line id="am" x1="90" y1="368" x2="0" y2="0" stroke="#f2c9a0" stroke-width="9" stroke-linecap="round"/>
-      <circle id="mn" r="7" fill="#f2c9a0"/>
-    </g>
-    <rect class="sal" x="145" y="464" width="70" height="56" rx="12"/>
-    <rect x="170" y="474" width="6" height="16" rx="2" fill="#000"/><rect x="184" y="474" width="6" height="16" rx="2" fill="#000"/>
-    <circle id="sp" cx="180" cy="480" r="0" fill="#ffe082"/>
-    <g id="pl" style="cursor:grab;touch-action:none">
-      <circle cx="0" cy="-14" r="38" fill="transparent"/>
-      <rect x="-10" y="0" width="5" height="14" fill="#d4af37"/><rect x="5" y="0" width="5" height="14" fill="#d4af37"/>
-      <rect x="-17" y="-32" width="34" height="32" rx="7" fill="#eee"/><rect x="-17" y="-12" width="34" height="4" fill="#c9c9c9"/>
-    </g>
-  </svg>
+  <div id="boton">
+    <span class="bw" id="bw">
+      <span class="hal"></span>
+      <button id="btn" class="btn" type="button" aria-pressed="false">
+        <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true">
+          <g stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none">
+            <polyline points="12,1 12,10"/>
+            <circle cx="12" cy="13" r="9" stroke-dasharray="49.48 7.07" stroke-dashoffset="10.6"/>
+          </g>
+        </svg>
+        <span class="btn__sr">Enciende la magia</span>
+      </button>
+    </span>
+    <p id="eti" class="fd">Enciende la magia</p>
+  </div>
+  <div id="arbol"></div>
 </div>
+
+<!-- PANTALLAS 2 y 3: luces LED + invitación -->
 <div id="m">
   <div id="t" class="fd" aria-live="polite"></div>
   <div id="inv">
@@ -52,14 +49,20 @@
       <div><b>Lugar</b><span id="lu"></span></div>
     </div>
     <div id="cd" class="r" style="transition-delay:4.3s"></div>
+
+    <!-- Esferas del programa (10) -->
     <section id="esferas" class="r" style="transition-delay:4.8s">
       <h3 class="fd">Toca cada esfera y descubre el programa del evento</h3>
       <div id="esf"></div>
     </section>
+
+    <!-- Video de Santa (se muestra solo si el archivo existe) -->
     <section id="santa" class="r" style="transition-delay:5.3s" hidden>
       <h3 class="fd">Santa tiene un mensaje para ti</h3>
       <video id="vsanta" controls playsinline preload="metadata"></video>
     </section>
+
+    <!-- Grinch final + opciones -->
     <div id="fin" class="r" style="transition-delay:5.8s">
       <img id="grinch" alt="Grinch saludando">
       <div class="bub">
@@ -71,7 +74,10 @@
     </div>
   </div>
 </div>
+
+<!-- Ventana emergente (todo ocurre dentro de la página) -->
 <div id="pop" role="dialog" aria-modal="true" onclick="if(event.target===this)App.cerrar()"><div id="pc"></div></div>
+
 <script src="js/config.js"></script>
 <script src="js/nieve.js"></script>
 <script src="js/luces.js"></script>
@@ -79,7 +85,8 @@
 <script src="js/santa.js"></script>
 <script src="js/acciones.js"></script>
 <script src="js/esferas.js"></script>
-<script src="js/enchufe.js"></script>
+<script src="js/arbol.js"></script>
+<script src="js/boton.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

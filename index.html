@@ -9,10 +9,10 @@
 <link rel="stylesheet" href="css/boton.css?v=20261209-3">
 <link rel="stylesheet" href="css/arbol.css?v=20261209-3">
 <link rel="stylesheet" href="css/luces.css?v=20261209-3">
-<link rel="stylesheet" href="css/invitacion.css?v=20261209-7">
-<link rel="stylesheet" href="css/esferas.css?v=20261209-3">
+<link rel="stylesheet" href="css/invitacion.css?v=20261209-9">
+<link rel="stylesheet" href="css/esferas.css?v=20261209-9">
 <link rel="stylesheet" href="css/santa.css?v=20261209-7">
-<link rel="stylesheet" href="css/acciones.css?v=20261209-3">
+<link rel="stylesheet" href="css/acciones.css?v=20261209-9">
 </head>
 <body>
 
@@ -65,6 +65,7 @@
     <section id="esferas" class="r" style="transition-delay:4.8s">
       <h3 class="fd">Toca cada esfera y descubre el programa del evento</h3>
       <div id="esf"></div>
+      <div id="actividad-actual" aria-live="polite"></div>
     </section>
 
     <!-- Video de Santa (se muestra solo si el archivo existe) -->
@@ -78,9 +79,8 @@
       <img id="grinch" alt="Grinch saludando">
       <div class="bub">
         <p class="fd" style="font-size:24px;color:#f6c453">¡Hola!</p>
-        <p>Nos encantará verlos. Elige una opción:</p>
-        <button class="bt" onclick="App.agendar()">Agenda el evento</button>
-        <button class="bt v" id="bc" onclick="App.confirmar()">Confirma tu asistencia</button>
+        <p>¿Ya tienes tu boleto de invitación? ¡Presiona aquí y obtén el tuyo!</p>
+        <button class="bt" onclick="App.boleto()">Obtener boleto de invitación</button>
       </div>
     </div>
   </div>
@@ -89,13 +89,13 @@
 <!-- Ventana emergente (todo ocurre dentro de la página) -->
 <div id="pop" role="dialog" aria-modal="true" onclick="if(event.target===this)App.cerrar()"><div id="pc"></div></div>
 
-<script src="js/config.js?v=20261209-3"></script>
+<script src="js/config.js?v=20261209-9"></script>
 <script src="js/nieve.js?v=20261209-3"></script>
 <script src="js/luces.js?v=20261209-3"></script>
-<script src="js/invitacion.js?v=20261209-7"></script>
+<script src="js/invitacion.js?v=20261209-9"></script>
 <script src="js/santa.js?v=20261209-6"></script>
-<script src="js/acciones.js?v=20261209-3"></script>
-<script src="js/esferas.js?v=20261209-3"></script>
+<script src="js/acciones.js?v=20261209-9"></script>
+<script src="js/esferas.js?v=20261209-9"></script>
 <script src="js/arbol.js?v=20261209-3"></script>
 <script src="js/boton.js?v=20261209-3"></script>
 <script src="js/main.js?v=20261209-3"></script>

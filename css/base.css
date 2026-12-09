@@ -7,4 +7,4 @@ body:not(.done){overflow:hidden}
 .done .r{opacity:1;transform:none}
 .sn{position:fixed;top:-10px;border-radius:50%;background:#fff;pointer-events:none;z-index:1;animation:fall linear infinite}
 @keyframes fall{to{transform:translate(30px,105vh)}}
-@media (prefers-reduced-motion:reduce){.sal,.sn,.wv{animation:none}}
+@media (prefers-reduced-motion:reduce){.sal,.sn,.es.sw{animation:none}}

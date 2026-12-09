@@ -1,0 +1,7 @@
+Aquí van los archivos PNG transparentes del proyecto:
+- esfera.png
+- grinch.png
+
+Rutas esperadas:
+assets/img/esfera.png
+assets/img/grinch.png

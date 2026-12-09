@@ -6,8 +6,14 @@ Qué tocar para cada cosa (sin romper lo demás):
 - Enchufe y elfo:                          css/enchufe.css + js/enchufe.js
 - Luces LED del título:                    css/luces.css + js/luces.js
 - Invitación, nombre y cuenta regresiva:   css/invitacion.css + js/invitacion.js
+- Esferas del programa y Grinch final:    css/esferas.css + js/esferas.js (textos en js/config.js, PROGRAMA)
 - Video de Santa:                          css/santa.css + js/santa.js + assets/video/
 - Agendar y confirmar (ventanas):          css/acciones.css + js/acciones.js
 - Orden de las etapas:                     js/main.js
 
 Enlace por niño: tu-pagina/index.html?nombre=Ana
+
+Carpetas de archivos:
+- assets/img/esfera.png  (mano del Grinch con la esfera, PNG sin fondo)
+- assets/img/grinch.png  (Grinch asomado, PNG sin fondo)
+- assets/video/santa.mp4 (video de Santa)

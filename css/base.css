@@ -1,0 +1,10 @@
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--oro:#f6c453;--crema:#fff4e0}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100%;background:#000;color:var(--crema);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+body:not(.done){overflow:hidden}
+.fd{font-family:"Mountains of Christmas","Comic Sans MS",cursive;font-weight:700}
+.r{opacity:0;transform:translateY(14px);transition:opacity .9s,transform .9s}
+.done .r{opacity:1;transform:none}
+.sn{position:fixed;top:-10px;border-radius:50%;background:#fff;pointer-events:none;z-index:1;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(30px,105vh)}}
+@media (prefers-reduced-motion:reduce){.sal,.sn,.wv{animation:none}}

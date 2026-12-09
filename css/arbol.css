@@ -1,5 +1,5 @@
 /* Árbol que se enciende de abajo hacia arriba */
-#arbol{position:absolute;left:50%;top:40%;bottom:3%;width:min(78vw,300px);transform:translateX(-50%);opacity:0;transition:opacity 1s}
+#arbol{pointer-events:none;position:absolute;left:50%;top:40%;bottom:3%;width:min(78vw,300px);transform:translateX(-50%);opacity:0;transition:opacity 1s}
 #s1.on #arbol{opacity:1}
 #arbol .cono{position:absolute;left:0;right:0;top:9%;bottom:7%;background:#0a2412;clip-path:polygon(50% 0,100% 100%,0 100%)}
 #arbol .tr{position:absolute;left:43%;width:14%;bottom:0;height:8%;background:#4a2f1a;border-radius:2px}

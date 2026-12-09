@@ -17,3 +17,43 @@
 .bub{position:relative;flex:1;background:#13201a;border:1px solid #2f4a3a;border-radius:16px;padding:14px}
 .bub::before{content:"";position:absolute;left:-9px;bottom:26px;border:9px solid transparent;border-left:0;border-right-color:#2f4a3a}
 .bub p{margin:0 0 4px;font-size:16px;line-height:1.45}
+
+
+/* Cuenta regresiva navideña: va justo antes de las esferas */
+#cuenta-evento{
+  margin:30px -8px 28px;
+  padding:24px 10px 22px;
+  border-radius:18px;
+  text-align:center;
+  color:#fff;
+  background:radial-gradient(circle,rgba(119,13,13,.94) 45%,rgba(0,0,0,.88) 100%);
+  box-shadow:inset 0 0 24px rgba(0,0,0,.45),0 0 18px rgba(180,25,25,.18);
+}
+#cuenta-evento h2{
+  margin:0 auto 18px;
+  max-width:440px;
+  font-size:clamp(25px,6.5vw,35px);
+  line-height:1.12;
+  color:#fff;
+  text-shadow:0 0 10px rgba(255,255,255,.45),0 0 18px rgba(217,156,59,.45);
+}
+#cuenta-evento .time{
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  color:#d99c3b;
+  text-transform:uppercase;
+}
+#cuenta-evento .time span{
+  min-width:0;
+  padding:0 clamp(5px,2.3vw,14px);
+  font-size:clamp(9px,2.3vw,12px);
+  letter-spacing:.04em;
+}
+#cuenta-evento .time span div{
+  font-size:clamp(27px,7vw,42px);
+  line-height:1.15;
+  font-weight:700;
+  font-variant-numeric:tabular-nums;
+  text-shadow:0 0 12px rgba(217,156,59,.35);
+}

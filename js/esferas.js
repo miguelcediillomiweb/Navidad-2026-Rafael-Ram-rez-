@@ -1,36 +1,49 @@
-// Programa de 10 esferas; al tocar una, el detalle aparece debajo en la página.
+// Diez esferas numeradas; cada actividad se revela justo debajo de su esfera.
 App.esferas = function () {
   var grinch = document.getElementById('grinch');
   if (grinch) grinch.src = CONFIG.IMG_GRINCH;
   var c = document.getElementById('esf');
-  var salida = document.getElementById('actividad-actual');
+  if (!c) return;
   CONFIG.PROGRAMA.forEach(function (a, i) {
+    var item = document.createElement('div');
+    item.className = 'esfera-item ' + (i % 2 ? 'izquierda' : 'derecha');
     var b = document.createElement('button');
-    b.className = 'es ' + (i % 2 ? 'i' : 'd');
-    b.setAttribute('aria-label', 'Esfera ' + (i + 1));
-    var im = document.createElement('img'); im.src = CONFIG.IMG_ESFERA; im.alt = ''; b.appendChild(im);
+    b.className = 'es';
+    b.type = 'button';
+    b.setAttribute('aria-label', 'Esfera número ' + (i + 1));
+    var im = document.createElement('img');
+    im.src = CONFIG.IMG_ESFERA; im.alt = '';
+    var num = document.createElement('span');
+    num.className = 'es-numero'; num.textContent = String(i + 1);
+    b.appendChild(im); b.appendChild(num);
+    var salida = document.createElement('div');
+    salida.className = 'actividad-esfera';
+    salida.setAttribute('aria-live', 'polite');
     b.onclick = function () {
-      c.querySelectorAll('.es').forEach(function (esfera) { esfera.classList.remove('seleccionada'); });
-      b.classList.remove('sw'); void b.offsetWidth; b.classList.add('sw', 'vis', 'seleccionada');
-      if (salida) {
-        salida.innerHTML = '';
-        var numero = document.createElement('div');
-        numero.className = 'led-numero';
-        numero.textContent = String(i + 1).padStart(2, '0');
-        var titulo = document.createElement('div');
-        titulo.className = 'led-titulo';
-        titulo.textContent = a.titulo;
-        var detalle = document.createElement('div');
-        detalle.className = 'led-detalle';
-        detalle.textContent = a.detalle;
-        salida.appendChild(numero);
-        salida.appendChild(titulo);
-        salida.appendChild(detalle);
-        salida.classList.remove('encendida');
-        void salida.offsetWidth;
-        salida.classList.add('encendida');
-      }
+      c.querySelectorAll('.es').forEach(function (esfera) {
+        esfera.classList.remove('seleccionada', 'sw');
+      });
+      c.querySelectorAll('.actividad-esfera').forEach(function (panel) {
+        panel.classList.remove('encendida');
+        panel.innerHTML = '';
+      });
+      b.classList.remove('sw'); void b.offsetWidth;
+      b.classList.add('sw', 'seleccionada');
+      var linea = document.createElement('div');
+      linea.className = 'actividad-led';
+      (a.titulo + ' · ' + a.detalle).split(' ').forEach(function (palabra, n) {
+        var luz = document.createElement('span');
+        luz.className = 'w';
+        luz.textContent = palabra;
+        luz.style.setProperty('--c', CONFIG.COLORES[n % CONFIG.COLORES.length]);
+        linea.appendChild(luz);
+        setTimeout(function () { luz.classList.add('on'); }, 120 + n * 260);
+      });
+      salida.appendChild(linea);
+      salida.classList.add('encendida');
     };
-    c.appendChild(b);
+    item.appendChild(b);
+    item.appendChild(salida);
+    c.appendChild(item);
   });
 };

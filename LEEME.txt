@@ -1,0 +1,13 @@
+ENCENDIDA DEL ÁRBOL · Escuela Rafael Ramírez
+
+Qué tocar para cada cosa (sin romper lo demás):
+- Fecha, lugar, texto del título, video:  js/config.js
+- Colores generales y fuentes:            css/base.css
+- Enchufe y elfo:                          css/enchufe.css + js/enchufe.js
+- Luces LED del título:                    css/luces.css + js/luces.js
+- Invitación, nombre y cuenta regresiva:   css/invitacion.css + js/invitacion.js
+- Video de Santa:                          css/santa.css + js/santa.js + assets/video/
+- Agendar y confirmar (ventanas):          css/acciones.css + js/acciones.js
+- Orden de las etapas:                     js/main.js
+
+Enlace por niño: tu-pagina/index.html?nombre=Ana

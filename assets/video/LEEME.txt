@@ -1,0 +1,2 @@
+Pon aquí el video de Santa con el nombre exacto: santa.mp4
+(Si usas otro nombre o formato, cámbialo en js/config.js, en VIDEO.)

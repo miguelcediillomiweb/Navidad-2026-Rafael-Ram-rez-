@@ -1,18 +1,20 @@
 #esferas{margin-top:34px}
-#esferas h3{margin:0 0 8px;font-size:24px;line-height:1.15;color:var(--oro)}
-#esf{display:flex;flex-direction:column;margin:0 -16px;overflow:hidden}
-.es{display:block;width:84px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.es+.es{margin-top:-24px}
-.es.d{margin-left:auto;transform-origin:70% 18%}
-.es.i{margin-right:auto;transform-origin:30% 18%}
-.es.i img{transform:scaleX(-1)}
-.es img{display:block;width:100%;height:auto;transition:filter .4s}
-.es.vis img{filter:drop-shadow(0 0 10px rgba(246,196,83,.9))}
+#esferas h3{margin:0 0 18px;font-size:24px;line-height:1.15;color:var(--oro)}
+#esf{display:flex;flex-direction:column;gap:5px;margin:0 -8px;overflow:visible}
+.esfera-item{display:flex;flex-direction:column;width:100%;align-items:flex-start;min-height:106px}
+.esfera-item.derecha{align-items:flex-end}
+.esfera-item.izquierda{align-items:flex-start}
+.es{position:relative;display:block;width:88px;height:88px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.es img{display:block;width:100%;height:100%;object-fit:contain;transition:filter .4s}
+.es-numero{position:absolute;left:50%;top:50%;transform:translate(-50%,-52%);font-family:"Mountains of Christmas",Georgia,serif;font-size:27px;font-weight:900;color:#fff;text-shadow:0 0 3px #fff,0 0 8px #fff,0 0 15px #ffd34e;pointer-events:none}
+.es.seleccionada img{filter:drop-shadow(0 0 8px #fff) drop-shadow(0 0 18px #f6c453)}
 .es.sw{animation:bal .8s ease-in-out}
 @keyframes bal{25%{transform:rotate(-12deg)}55%{transform:rotate(9deg)}80%{transform:rotate(-4deg)}}
-
-#actividad-actual{margin:14px auto 0;max-width:440px;min-height:0;padding:0;text-align:center;color:#ffe8a6}
-#actividad-actual.encendida{padding:16px 12px;border:1px solid rgba(246,196,83,.7);border-radius:14px;background:rgba(0,0,0,.72);box-shadow:0 0 18px rgba(246,196,83,.24)}
-.led-numero{font-size:14px;letter-spacing:.3em;color:#f6c453;text-shadow:0 0 8px #f6c453}
-.led-titulo{margin-top:5px;font-size:clamp(22px,6vw,30px);font-weight:800;letter-spacing:.05em;color:#fff;text-shadow:0 0 5px #fff,0 0 12px #f6c453,0 0 22px #f6c453}
-.led-detalle{margin-top:5px;font-size:clamp(17px,4.5vw,22px);font-weight:700;letter-spacing:.08em;color:#ffe6a0;text-shadow:0 0 7px #ffbf38,0 0 15px #ffbf38}
+.actividad-esfera{display:none;width:min(92%,440px);margin:0 0 14px;padding:0;text-align:center}
+.esfera-item.derecha .actividad-esfera{margin-right:0}
+.esfera-item.izquierda .actividad-esfera{margin-left:0}
+.actividad-esfera.encendida{display:block;padding:12px 10px;border:1px solid rgba(246,196,83,.65);border-radius:12px;background:rgba(0,0,0,.78);box-shadow:0 0 18px rgba(246,196,83,.25);animation:revelar .45s ease-out}
+.actividad-led{font-family:"Mountains of Christmas",cursive;font-size:clamp(21px,6vw,29px);font-weight:700;line-height:1.35}
+.actividad-led .w{display:inline-block;margin:0 4px;color:#333;text-shadow:none;transition:color .45s,text-shadow .45s}
+.actividad-led .w.on{color:#fff;text-shadow:0 0 8px var(--c),0 0 16px var(--c),0 0 25px var(--c)}
+@keyframes revelar{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}

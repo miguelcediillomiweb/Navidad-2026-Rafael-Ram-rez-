@@ -1,4 +1,4 @@
-// Boleto general de invitación para toda la comunidad escolar.
+// Boleto de recuerdo con estética de boleto dorado ferroviario clásico.
 App.pop = function (titulo, texto, extra) {
   var c = document.getElementById('pc'); c.textContent = '';
   var h = document.createElement('h3'); h.className = 'fd'; h.textContent = titulo; c.appendChild(h);
@@ -9,11 +9,19 @@ App.pop = function (titulo, texto, extra) {
 };
 App.cerrar = function () { document.getElementById('pop').classList.remove('on'); };
 App.boleto = function () {
-  var t = document.createElement('div'); t.className = 'tk boleto';
-  var sello = document.createElement('span'); sello.className = 'tk-sello'; sello.textContent = '✦ INVITACIÓN ESPECIAL ✦'; t.appendChild(sello);
-  var nombre = document.createElement('strong'); nombre.textContent = 'COMUNIDAD ESCOLAR'; t.appendChild(nombre);
-  var evento = document.createElement('div'); evento.className = 'tk-evento'; evento.textContent = 'Encendida del árbol navideño'; t.appendChild(evento);
-  var fecha = document.createElement('div'); fecha.textContent = '17 DE DICIEMBRE DE 2026 · 6:00 P. M.'; t.appendChild(fecha);
-  var lugar = document.createElement('div'); lugar.textContent = CONFIG.LUGAR; t.appendChild(lugar);
-  App.pop('Tu boleto de invitación', '¡La Escuela Primaria Rafael Ramírez te espera para compartir una tarde llena de luz, música y alegría!', t);
+  var t = document.createElement('article'); t.className = 'ticket-polar';
+  var cab = document.createElement('div'); cab.className = 'ticket-cab'; cab.textContent = 'BOLETO DE INVITACIÓN'; t.appendChild(cab);
+  var marca = document.createElement('div'); marca.className = 'ticket-marca'; marca.textContent = 'VIAJE A LA NAVIDAD'; t.appendChild(marca);
+  var subt = document.createElement('div'); subt.className = 'ticket-sub'; subt.textContent = 'ENCENDIDA DEL ÁRBOL'; t.appendChild(subt);
+  var linea = document.createElement('div'); linea.className = 'ticket-linea'; t.appendChild(linea);
+  var datos = document.createElement('div'); datos.className = 'ticket-datos';
+  [['PASAJERO','COMUNIDAD ESCOLAR'],['FECHA','17 DIC 2026'],['HORA','6:00 P. M.'],['DESTINO',CONFIG.LUGAR.toUpperCase()]].forEach(function (par) {
+    var celda = document.createElement('div');
+    var etiqueta = document.createElement('small'); etiqueta.textContent = par[0];
+    var valor = document.createElement('strong'); valor.textContent = par[1];
+    celda.appendChild(etiqueta); celda.appendChild(valor); datos.appendChild(celda);
+  });
+  t.appendChild(datos);
+  var pie = document.createElement('div'); pie.className = 'ticket-pie'; pie.textContent = 'CONSERVA ESTE BOLETO · UNA NOCHE DE MAGIA'; t.appendChild(pie);
+  App.pop('Tu boleto de invitación', '¡La Escuela Primaria Rafael Ramírez te espera!', t);
 };

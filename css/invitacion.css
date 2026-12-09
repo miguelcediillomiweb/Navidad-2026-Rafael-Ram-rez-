@@ -1,0 +1,18 @@
+#m{position:relative;z-index:2;padding:30vh 16px 48px;transition:padding-top 1.4s ease}
+.done #m{padding-top:18px}
+#inv{max-width:500px;margin:22px auto 0;text-align:center}
+.para{margin:0;font-size:17px;color:#cdbfa6}
+#nm{margin:4px 0 14px;font-size:clamp(34px,10vw,54px);line-height:1.05;color:var(--oro);text-shadow:0 0 18px rgba(246,196,83,.55)}
+#inv p.tx{margin:0 0 20px;font-size:17px;line-height:1.55;color:var(--crema)}
+.dat{display:grid;gap:10px;text-align:left}
+.dat div{border-left:3px solid var(--oro);padding:4px 0 4px 12px}
+.dat b{display:block;font-weight:600;font-size:14px;color:#cdbfa6}
+.dat span{font-size:18px}
+#cd{margin-top:22px;font-size:17px;color:var(--oro)}
+#fin{display:flex;align-items:flex-end;gap:12px;margin-top:34px;text-align:left}
+#fin svg{width:92px;flex:none}
+.wv{transform-origin:92px 74px;animation:salu 1s ease-in-out infinite}
+@keyframes salu{50%{transform:rotate(-24deg)}}
+.bub{position:relative;flex:1;background:#13201a;border:1px solid #2f4a3a;border-radius:16px;padding:14px}
+.bub::before{content:"";position:absolute;left:-9px;bottom:26px;border:9px solid transparent;border-left:0;border-right-color:#2f4a3a}
+.bub p{margin:0 0 4px;font-size:16px;line-height:1.45}

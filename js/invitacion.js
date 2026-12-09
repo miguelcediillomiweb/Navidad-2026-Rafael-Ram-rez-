@@ -1,9 +1,18 @@
-// Nombre del niño y cuenta regresiva del evento.
+// Nombre de la invitación, datos del evento y cuenta regresiva.
 App.nombre = function () {
   var q = new URLSearchParams(location.search).get('nombre');
+  var escuela = new URLSearchParams(location.search).get('tipo') === 'escuela';
   var h = ''; try { h = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
-  document.getElementById('nm').textContent = (q || h || CONFIG.NOMBRE_DEFECTO) + ' y familia';
+  var nombre = escuela
+    ? 'Alumnos y padres de familia de la Escuela Rafael Ramírez'
+    : (q || h || CONFIG.NOMBRE_DEFECTO);
+  document.getElementById('nm').textContent = nombre;
   document.getElementById('lu').textContent = CONFIG.LUGAR;
+  var fecha = new Date(CONFIG.FECHA);
+  if (!isNaN(fecha.getTime())) {
+    document.getElementById('fe').textContent = '17 de diciembre de 2026';
+    document.getElementById('ho').textContent = '6:00 p. m.';
+  }
 };
 
 App.cuenta = function () {

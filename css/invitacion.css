@@ -9,10 +9,11 @@
 .dat b{display:block;font-weight:600;font-size:14px;color:#cdbfa6}
 .dat span{font-size:18px}
 #cd{margin-top:22px;font-size:17px;color:var(--oro)}
-#fin{display:flex;align-items:flex-end;gap:12px;margin-top:34px;text-align:left}
-#fin svg{width:92px;flex:none}
-.wv{transform-origin:92px 74px;animation:salu 1s ease-in-out infinite}
-@keyframes salu{50%{transform:rotate(-24deg)}}
+#esferas{margin-top:34px}
+/* Grinch final con el globo de texto */
+#fin{display:flex;align-items:flex-end;gap:10px;margin:40px -16px 0 -16px;text-align:left}
+#fin img{width:110px;height:auto;flex:none;display:block}
+#fin .bub{margin-right:16px;align-self:center}
 .bub{position:relative;flex:1;background:#13201a;border:1px solid #2f4a3a;border-radius:16px;padding:14px}
 .bub::before{content:"";position:absolute;left:-9px;bottom:26px;border:9px solid transparent;border-left:0;border-right-color:#2f4a3a}
 .bub p{margin:0 0 4px;font-size:16px;line-height:1.45}

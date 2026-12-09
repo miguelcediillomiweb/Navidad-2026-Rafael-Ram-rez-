@@ -10,7 +10,7 @@ App.cuenta = function () {
   var ids = {
     d: document.getElementById('d'),
     h: document.getElementById('h'),
-    m: document.getElementById('m'),
+    m: document.getElementById('minutos'),
     s: document.getElementById('s')
   };
   var fecha = CONFIG.FECHA ? new Date(CONFIG.FECHA) : null;

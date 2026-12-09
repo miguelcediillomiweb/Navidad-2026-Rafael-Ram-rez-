@@ -1,0 +1,13 @@
+/* Árbol que se enciende de abajo hacia arriba */
+#arbol{position:absolute;left:50%;top:40%;bottom:3%;width:min(78vw,300px);transform:translateX(-50%);opacity:0;transition:opacity 1s}
+#s1.on #arbol{opacity:1}
+#arbol .cono{position:absolute;left:0;right:0;top:9%;bottom:7%;background:#0a2412;clip-path:polygon(50% 0,100% 100%,0 100%)}
+#arbol .tr{position:absolute;left:43%;width:14%;bottom:0;height:8%;background:#4a2f1a;border-radius:2px}
+.lz{position:absolute;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:#262626;transition:background .5s,box-shadow .5s}
+.lz.on{background:var(--c);box-shadow:0 0 10px 3px var(--c);animation:tw 1.6s ease-in-out infinite alternate}
+@keyframes tw{to{opacity:.55}}
+#est{position:absolute;left:50%;top:0;width:36px;height:36px;margin-left:-18px;transition:filter .8s}
+#est i{display:block;width:100%;height:100%;background:#3a3a3a;transition:background .8s;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+#est.on{filter:drop-shadow(0 0 10px #FFCE54) drop-shadow(0 0 22px #FFCE54)}
+#est.on i{background:#FFCE54}
+@media (prefers-reduced-motion:reduce){.hal,.lz.on{animation:none}}

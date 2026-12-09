@@ -2,7 +2,7 @@
 App.nombre();
 App.santa();
 App.esferas();
-App.enchufe(function () {
+App.boton(function () {
   App.nieve();
   App.luces(function () {
     document.body.classList.add('done');

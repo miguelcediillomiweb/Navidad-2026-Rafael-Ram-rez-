@@ -1,0 +1,6 @@
+#t{text-align:center;font-size:clamp(26px,8vw,46px);line-height:1.05;transition:font-size 1.4s ease;max-width:560px;margin:0 auto}
+.done #t{font-size:clamp(17px,5vw,28px)}
+.w{display:inline-block;position:relative;padding:26px 6px 2px;color:#262626;transition:color .5s,text-shadow .5s;background:linear-gradient(#3b3b3b,#3b3b3b) 0 11px/100% 2px no-repeat}
+.w::before{content:"";position:absolute;left:50%;top:2px;width:10px;height:15px;margin-left:-5px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#333;transition:background .4s,box-shadow .4s}
+.w.on{color:#fff;text-shadow:0 0 12px var(--c)}
+.w.on::before{background:var(--c);box-shadow:0 0 14px 5px var(--c)}

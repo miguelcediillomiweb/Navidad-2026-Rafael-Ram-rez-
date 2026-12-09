@@ -1,33 +1,54 @@
-// Pantalla 1: al tocar el botón, cambia a verde, aparece el árbol y comienza la transición.
+// Pantalla inicial: activa el árbol y continúa aunque falle una animación secundaria.
 App.boton = function (alTerminar) {
   var s1 = document.getElementById('s1');
   var b = document.getElementById('btn');
   var bw = document.getElementById('bw');
   var eti = document.getElementById('eti');
-  var hecho = false;
+  var iniciado = false;
 
-  if (!s1 || !b || !bw || typeof App.arbol !== 'function' || typeof App.encenderArbol !== 'function') {
-    console.error('No se pudo iniciar la pantalla del botón: faltan elementos o funciones del árbol.');
+  if (!s1 || !b || !bw) {
+    console.error('Faltan elementos de la pantalla inicial.');
     return;
   }
 
-  App.arbol();
+  try {
+    if (typeof App.arbol === 'function') App.arbol();
+  } catch (e) {
+    console.error('No se pudo dibujar el árbol:', e);
+  }
 
-  b.addEventListener('click', function () {
-    if (hecho) return;
-    hecho = true;
+  function activar(e) {
+    if (iniciado) return;
+    iniciado = true;
+    if (e && e.preventDefault) e.preventDefault();
 
     b.setAttribute('aria-pressed', 'true');
     bw.classList.add('on');
     s1.classList.add('on');
     if (eti) eti.textContent = '¡La magia está encendida!';
 
-    App.encenderArbol(function () {
+    var continuar = function () {
       s1.style.opacity = '0';
       setTimeout(function () {
         if (s1.parentNode) s1.parentNode.removeChild(s1);
         if (typeof alTerminar === 'function') alTerminar();
       }, 800);
-    });
-  }, { once: true });
+    };
+
+    try {
+      if (typeof App.encenderArbol === 'function') {
+        App.encenderArbol(continuar);
+        // Respaldo por si una animación no entrega su callback.
+        setTimeout(continuar, 6500);
+      } else {
+        continuar();
+      }
+    } catch (err) {
+      console.error('Error al encender el árbol:', err);
+      continuar();
+    }
+  }
+
+  b.addEventListener('click', activar);
+  b.addEventListener('pointerup', activar);
 };

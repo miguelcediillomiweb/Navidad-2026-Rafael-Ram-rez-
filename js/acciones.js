@@ -74,8 +74,8 @@
           cierre.id = 'pantalla-cerrada';
           cierre.style.cssText = 'position:fixed;inset:0;background:#000;z-index:10000;';
           document.body.appendChild(cierre);
-        }, 900);
-      }, 14100);
+        }, 4000);
+      }, 11000);
     });
   }
   var frase = document.getElementById('frase-grinch');

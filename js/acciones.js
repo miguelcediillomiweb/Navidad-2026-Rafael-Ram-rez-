@@ -1,27 +1,39 @@
-// Boleto de recuerdo con estética de boleto dorado ferroviario clásico.
-App.pop = function (titulo, texto, extra) {
-  var c = document.getElementById('pc'); c.textContent = '';
+// Solicitud de invitación por WhatsApp. El teléfono nunca se almacena ni se envía a este sitio.
+App.pop = function (titulo, contenido) {
+  var c = document.getElementById('pc');
+  c.textContent = '';
   var h = document.createElement('h3'); h.className = 'fd'; h.textContent = titulo; c.appendChild(h);
-  var p = document.createElement('p'); p.textContent = texto; c.appendChild(p);
-  if (extra) c.appendChild(extra);
+  if (contenido) c.appendChild(contenido);
   var b = document.createElement('button'); b.className = 'bt c'; b.textContent = 'Cerrar'; b.onclick = App.cerrar; c.appendChild(b);
   document.getElementById('pop').classList.add('on');
 };
 App.cerrar = function () { document.getElementById('pop').classList.remove('on'); };
 App.boleto = function () {
-  var t = document.createElement('article'); t.className = 'ticket-polar';
-  var cab = document.createElement('div'); cab.className = 'ticket-cab'; cab.textContent = 'BOLETO DE INVITACIÓN'; t.appendChild(cab);
-  var marca = document.createElement('div'); marca.className = 'ticket-marca'; marca.textContent = 'VIAJE A LA NAVIDAD'; t.appendChild(marca);
-  var subt = document.createElement('div'); subt.className = 'ticket-sub'; subt.textContent = 'ENCENDIDA DEL ÁRBOL'; t.appendChild(subt);
-  var linea = document.createElement('div'); linea.className = 'ticket-linea'; t.appendChild(linea);
-  var datos = document.createElement('div'); datos.className = 'ticket-datos';
-  [['PASAJERO','COMUNIDAD ESCOLAR'],['FECHA','17 DIC 2026'],['HORA','6:00 P. M.'],['DESTINO',CONFIG.LUGAR.toUpperCase()]].forEach(function (par) {
-    var celda = document.createElement('div');
-    var etiqueta = document.createElement('small'); etiqueta.textContent = par[0];
-    var valor = document.createElement('strong'); valor.textContent = par[1];
-    celda.appendChild(etiqueta); celda.appendChild(valor); datos.appendChild(celda);
-  });
-  t.appendChild(datos);
-  var pie = document.createElement('div'); pie.className = 'ticket-pie'; pie.textContent = 'CONSERVA ESTE BOLETO · UNA NOCHE DE MAGIA'; t.appendChild(pie);
-  App.pop('Tu boleto de invitación', '¡La Escuela Primaria Rafael Ramírez te espera!', t);
+  var caja = document.createElement('div'); caja.className = 'solicitud-boleto';
+  var intro = document.createElement('p');
+  intro.textContent = 'Escribe el WhatsApp del padre, madre o tutor. El número solo se utilizará para abrir la conversación; no se guarda ni se envía a ningún servidor.';
+  caja.appendChild(intro);
+  var etiqueta = document.createElement('label'); etiqueta.textContent = 'Número de celular (10 dígitos)';
+  var campo = document.createElement('input'); campo.type = 'tel'; campo.inputMode = 'numeric'; campo.autocomplete = 'tel-national'; campo.maxLength = 10; campo.placeholder = 'Ej. 5512345678';
+  etiqueta.appendChild(campo); caja.appendChild(etiqueta);
+  var nota = document.createElement('p'); nota.className = 'nota-boleto'; nota.textContent = 'WhatsApp abrirá el chat con el mensaje listo. El padre o tutor deberá revisar y pulsar Enviar.';
+  caja.appendChild(nota);
+  var enviar = document.createElement('button'); enviar.type = 'button'; enviar.className = 'bt enviar-wa'; enviar.textContent = 'Continuar a WhatsApp  💬';
+  enviar.onclick = function () {
+    var numero = campo.value.replace(/\D/g, '');
+    if (numero.length !== 10) { campo.setCustomValidity('Escribe los 10 dígitos del celular.'); campo.reportValidity(); return; }
+    campo.setCustomValidity('');
+    var params = new URLSearchParams(location.search);
+    var alumno = params.get('nombre') || 'Comunidad escolar';
+    var enlace = location.href;
+    var mensaje = '🎄✨ ¡Gracias por ser parte de nuestro evento navideño! ✨🎄\n\n' +
+      'La Escuela Primaria Rafael Ramírez agradece de corazón tu participación y te desea unas felices fiestas llenas de alegría, amor y unión. ❤️🎁\n\n' +
+      '🎅❄️ ¡Te esperamos para compartir una noche mágica! 🌟⛄\n\n' +
+      '🎟️ Invitación para: ' + alumno + '\n📅 17 de diciembre de 2026\n🕕 6:00 p. m.\n📍 ' + CONFIG.LUGAR + '\n\n' +
+      'Consulta tu invitación aquí: ' + enlace;
+    window.open('https://wa.me/52' + numero + '?text=' + encodeURIComponent(mensaje), '_blank', 'noopener');
+  };
+  caja.appendChild(enviar);
+  App.pop('Tu invitación navideña 🎟️', caja);
+  setTimeout(function () { campo.focus(); }, 80);
 };

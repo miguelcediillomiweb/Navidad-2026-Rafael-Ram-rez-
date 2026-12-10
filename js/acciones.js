@@ -42,7 +42,7 @@
         '<h2 class="despedida-titulo">🎄 ¡Feliz Navidad! ✨</h2>' +
         '<p class="despedida-texto">Que la alegría de estas fiestas ilumine cada hogar, que nunca falten la salud, la unión, la esperanza y muchas razones para sonreír. 🌟🎁</p>' +
         '<p class="despedida-texto">A nuestros queridos alumnos y a sus familias: gracias por ser parte de esta gran comunidad escolar. Que el Año Nuevo llegue lleno de sueños, aprendizajes y bendiciones. ❤️☃️</p>' +
-        '<p class="despedida-firma">Con cariño,<br>Profesores y personal administrativo<br>de la Escuela Primaria Rafael Ramírez</p>' +
+        '<p class="despedida-firma">Con cariño,<br>Profesores y personal administrativo</p>' +
         '<div class="santa-final-cruce" aria-hidden="true"><img src="assets/img/santa-cruzando.gif" alt="" onerror="this.style.display=\'none\'"></div>' +
         '<audio id="risa-santa-final" src="audio/santa-risa.mp3" preload="auto"></audio>' +
         '<p class="despedida-contador">La magia de esta invitación se despedirá en unos segundos… ❄️</p>';
@@ -62,13 +62,12 @@
       var risaSanta = document.getElementById('risa-santa-final');
       if (risaSanta) { risaSanta.volume = 0.85; var reproduccion = risaSanta.play(); if (reproduccion && reproduccion.catch) reproduccion.catch(function () {}); }
       window.setTimeout(function () {
-        ventana.classList.add('tv-apagando');
+        document.documentElement.classList.add('tv-apagando-web');
         window.setTimeout(function () {
           document.querySelectorAll('audio, video').forEach(function (medio) { medio.pause(); try { medio.currentTime = 0; } catch (e) {} });
-          ventana.classList.remove('despedida-activa', 'tv-apagando');
-          ventana.setAttribute('aria-hidden', 'true');
-          panel.innerHTML = '';
-          ventana.querySelectorAll('.copo-despedida').forEach(function (n) { n.remove(); });
+          document.documentElement.classList.remove('tv-apagando-web');
+          document.body.innerHTML = '';
+          document.body.style.cssText = 'margin:0;min-height:100vh;background:#000;overflow:hidden;';
           document.body.classList.add('invitacion-cerrada');
           var cierre = document.createElement('div');
           cierre.id = 'pantalla-cerrada';

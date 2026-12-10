@@ -43,8 +43,7 @@
         '<p class="despedida-texto">Que la alegría de estas fiestas ilumine cada hogar, que nunca falten la salud, la unión, la esperanza y muchas razones para sonreír. 🌟🎁</p>' +
         '<p class="despedida-texto">A nuestros queridos alumnos y a sus familias: gracias por ser parte de esta gran comunidad escolar. Que el Año Nuevo llegue lleno de sueños, aprendizajes y bendiciones. ❤️☃️</p>' +
         '<p class="despedida-firma">Con cariño,<br>Profesores y personal administrativo</p>' +
-        '<div class="santa-final-cruce" aria-hidden="true"><img src="assets/img/santa-cruzando.gif" alt="" onerror="this.style.display=\'none\'"></div>' +
-        '<audio id="risa-santa-final" src="audio/santa-risa.mp3" preload="auto"></audio>' +
+        '<video class="santa-final-cruce" id="santa-final-video" src="assets/video/santa.mp4" autoplay playsinline preload="auto" aria-label="Santa cruzando la pantalla"></video>' +
         '<p class="despedida-contador">La magia de esta invitación se despedirá en unos segundos… ❄️</p>';
       ventana.classList.remove('tv-apagando');
       ventana.classList.add('despedida-activa');
@@ -59,8 +58,20 @@
         copo.style.opacity = (.35 + Math.random() * .65);
         ventana.appendChild(copo);
       }
-      var risaSanta = document.getElementById('risa-santa-final');
-      if (risaSanta) { risaSanta.volume = 0.85; var reproduccion = risaSanta.play(); if (reproduccion && reproduccion.catch) reproduccion.catch(function () {}); }
+      var santaFinal = document.getElementById('santa-final-video');
+      if (santaFinal) {
+        santaFinal.volume = 0.9;
+        santaFinal.muted = false;
+        santaFinal.currentTime = 0;
+        var reproduccion = santaFinal.play();
+        if (reproduccion && reproduccion.catch) reproduccion.catch(function () {});
+      }
+      var musicaFinal = document.getElementById('musica-fondo');
+      if (musicaFinal) {
+        musicaFinal.volume = 0.35;
+        var musicaReproduccion = musicaFinal.play();
+        if (musicaReproduccion && musicaReproduccion.catch) musicaReproduccion.catch(function () {});
+      }
       window.setTimeout(function () {
         document.documentElement.classList.add('tv-apagando-web');
         window.setTimeout(function () {

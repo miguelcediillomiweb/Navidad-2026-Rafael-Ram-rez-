@@ -10,3 +10,20 @@
 #fin .grinch-emojis span:nth-child(4){animation-delay:.75s}
 @keyframes emojiGrinch{0%,100%{transform:translateY(0) rotate(-8deg) scale(1)}50%{transform:translateY(-8px) rotate(8deg) scale(1.16)}}
 @media(prefers-reduced-motion:reduce){.frase-entra,#fin .grinch-emojis span{animation:none}}
+
+
+/* Botón de salida */
+.salir-invitacion{display:block;margin:18px auto 8px;padding:13px 22px;border:2px solid #f6c453;border-radius:999px;background:linear-gradient(135deg,#a90018,#e32936,#087a42);color:#fff;font-weight:800;font-size:clamp(14px,4vw,17px);letter-spacing:.3px;box-shadow:0 0 15px #f6c45388;animation:salirPulso 1.8s ease-in-out infinite;cursor:pointer}
+@keyframes salirPulso{0%,100%{transform:scale(1);box-shadow:0 0 10px #f6c45366}50%{transform:scale(1.055);box-shadow:0 0 23px #f6c453cc}}
+#pop.despedida-activa{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:22px;background:radial-gradient(ellipse at center,#164b37 0%,#061d19 62%,#020908 100%);opacity:1;visibility:visible}
+#pop.despedida-activa #pc{position:relative;z-index:2;width:min(100%,560px);text-align:center;padding:clamp(22px,6vw,38px) 20px;border:2px solid #f6d77a;border-radius:24px;background:linear-gradient(145deg,#fff9e8,#e5f8e9);color:#17452f;box-shadow:0 0 35px #f8d56b88;animation:mensajeNavidad .8s ease both}
+#pc .despedida-titulo{font-family:"Mountains of Christmas",cursive;color:#b31328;font-size:clamp(29px,8vw,42px);margin:0 0 12px}
+#pc .despedida-texto{font-size:clamp(16px,4.5vw,20px);line-height:1.55;margin:10px 0}
+#pc .despedida-firma{font-weight:800;color:#12623b;margin:16px 0 0}
+#pc .despedida-contador{font-size:13px;color:#5c6c5f;margin-top:16px}
+#pop .copo-despedida{position:absolute;top:-30px;z-index:1;color:#fff;font-size:20px;pointer-events:none;animation:copoDespedida linear infinite}
+#pop.tv-apagando{animation:tvApagado .85s ease-in forwards;transform-origin:center}
+@keyframes mensajeNavidad{from{opacity:0;transform:translateY(24px) scale(.92)}to{opacity:1;transform:none}}
+@keyframes copoDespedida{to{transform:translate3d(35px,110vh,0) rotate(360deg)}}
+@keyframes tvApagado{0%{transform:scaleY(1);filter:brightness(1);opacity:1}55%{transform:scaleY(.012);filter:brightness(3);opacity:1}82%{transform:scaleY(.012) scaleX(.15);filter:brightness(5);opacity:1}100%{transform:scaleY(0) scaleX(0);filter:brightness(8);opacity:0}}
+@media(prefers-reduced-motion:reduce){.salir-invitacion{animation:none}#pop.tv-apagando{animation-duration:.2s}}

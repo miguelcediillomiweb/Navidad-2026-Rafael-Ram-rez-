@@ -43,7 +43,7 @@
         '<p class="despedida-texto">Que la alegría de estas fiestas ilumine cada hogar, que nunca falten la salud, la unión, la esperanza y muchas razones para sonreír. 🌟🎁</p>' +
         '<p class="despedida-texto">A nuestros queridos alumnos y a sus familias: gracias por ser parte de esta gran comunidad escolar. Que el Año Nuevo llegue lleno de sueños, aprendizajes y bendiciones. ❤️☃️</p>' +
         '<p class="despedida-firma">Con cariño,<br>Profesores y personal administrativo</p>' +
-        '<video class="santa-final-cruce" id="santa-final-video" src="assets/video/santa.mp4" autoplay playsinline preload="auto" aria-label="Santa cruzando la pantalla"></video>' +
+        '<img class="santa-final-cruce" id="santa-final-gif" src="assets/img/santa.gif" alt="Santa Claus cruzando la pantalla">' +
         '<p class="despedida-contador">La magia de esta invitación se despedirá en unos segundos… ❄️</p>';
       ventana.classList.remove('tv-apagando');
       ventana.classList.add('despedida-activa');
@@ -58,14 +58,11 @@
         copo.style.opacity = (.35 + Math.random() * .65);
         ventana.appendChild(copo);
       }
-      var santaFinal = document.getElementById('santa-final-video');
-      if (santaFinal) {
-        santaFinal.volume = 0.9;
-        santaFinal.muted = false;
-        santaFinal.currentTime = 0;
-        var reproduccion = santaFinal.play();
-        if (reproduccion && reproduccion.catch) reproduccion.catch(function () {});
-      }
+      var audioRisa = new Audio('audio/risa.mp3');
+      audioRisa.volume = 0.9;
+      var reproduccionRisa = audioRisa.play();
+      if (reproduccionRisa && reproduccionRisa.catch) reproduccionRisa.catch(function () {});
+      window.setTimeout(function () { audioRisa.pause(); audioRisa.currentTime = 0; }, 11000);
       var musicaFinal = document.getElementById('musica-fondo');
       if (musicaFinal) {
         musicaFinal.volume = 0.35;

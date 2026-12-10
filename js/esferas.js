@@ -54,51 +54,13 @@ App.esferas = function () {
         panel.appendChild(hora);
       }
 
-      if (Array.isArray(a.subesferas) && a.subesferas.length) {
-        var indicacion = document.createElement('p');
-        indicacion.className = 'subesferas-indicacion';
-        indicacion.textContent = 'Toca cada esfera para ver la participación:';
-        panel.appendChild(indicacion);
-        var grupo = document.createElement('div');
-        grupo.className = 'subesferas-grupo';
-        a.subesferas.forEach(function (texto, n) {
-          var subpanel = document.createElement('div');
-          subpanel.className = 'subesfera-detalle';
-          var sub = crearEsfera(grupo, 'Participación ' + (n + 1) + ': ' + texto, n + 1, 'es es-mini', function (boton) {
-            grupo.querySelectorAll('.es-mini').forEach(function (otra) {
-              if (otra !== boton) { otra.classList.remove('seleccionada'); otra.setAttribute('aria-expanded', 'false'); }
-            });
-            grupo.querySelectorAll('.subesfera-detalle').forEach(function (d) { d.hidden = true; });
-            subpanel.hidden = false;
-            subpanel.textContent = texto;
-          });
-          subpanel.hidden = true;
-          subpanel.textContent = texto;
-          // La tarjeta aparece justo debajo de la fila de esferas.
-          subpanel.classList.add('subesfera-detalle');
-          subpanel.dataset.index = String(n);
-          subpanel.style.gridColumn = '1 / -1';
-          subpanel.style.width = '100%';
-          subpanel.style.boxSizing = 'border-box';
-          subpanel.style.textAlign = 'center';
-          subpanel.style.padding = '9px 7px';
-          subpanel.style.color = '#fff4d0';
-          subpanel.style.fontWeight = '700';
-          subpanel.style.background = 'rgba(255,255,255,.08)';
-          subpanel.style.borderRadius = '10px';
-          subpanel.style.marginTop = '5px';
-          grupo.appendChild(subpanel);
-        });
-        panel.appendChild(grupo);
-      } else {
-        var lista = document.createElement('ul');
-        (Array.isArray(a.detalle) ? a.detalle : [a.detalle]).forEach(function (texto) {
-          var li = document.createElement('li');
-          li.textContent = texto;
-          lista.appendChild(li);
-        });
-        panel.appendChild(lista);
-      }
+      var lista = document.createElement('ul');
+      (Array.isArray(a.detalle) ? a.detalle : [a.detalle]).forEach(function (texto) {
+        var li = document.createElement('li');
+        li.textContent = texto;
+        lista.appendChild(li);
+      });
+      panel.appendChild(lista);
       panel.classList.add('encendida');
     });
     item.appendChild(panel);

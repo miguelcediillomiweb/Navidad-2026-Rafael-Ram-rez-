@@ -1,20 +1,14 @@
-.bt{display:block;width:100%;margin-top:9px;padding:12px 14px;border:0;border-radius:12px;font:600 16px system-ui,sans-serif;text-align:left;cursor:pointer;background:var(--oro);color:#1a1200}
+ .bt{display:block;width:100%;margin-top:9px;padding:12px 14px;border:0;border-radius:12px;font:600 16px system-ui,sans-serif;text-align:left;cursor:pointer;background:var(--oro);color:#1a1200}
 .bt.v{background:transparent;color:var(--crema);border:2px solid #3bd16f}
 .bt.c{text-align:center;margin-top:16px}
 #pop{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(0,0,0,.84)}
 #pop.on{display:flex}
-#pc{width:100%;max-width:380px;max-height:92vh;overflow:auto;background:#10161c;border:1px solid var(--oro);border-radius:18px;padding:18px;text-align:center;box-shadow:0 0 30px rgba(246,196,83,.25)}
-#pc h3{margin:0 0 8px;font-size:28px;color:var(--oro)}
-#pc p{margin:0;font-size:16px;line-height:1.5}
-.ticket-polar{position:relative;overflow:hidden;margin:16px auto 0;padding:18px 16px 14px;max-width:330px;color:#f8e8b4;text-align:center;background:radial-gradient(ellipse at center,#20344c 0%,#102033 62%,#08121e 100%);border:3px double #d8b66c;box-shadow:inset 0 0 22px rgba(242,204,119,.22),0 0 22px rgba(240,196,94,.3);animation:ticketGlow 2.6s ease-in-out infinite alternate}
-.ticket-polar:before,.ticket-polar:after{content:"";position:absolute;top:0;bottom:0;width:13px;background:radial-gradient(circle at center,#10161c 0 5px,transparent 5.7px) center top/13px 19px repeat-y}
-.ticket-polar:before{left:0}.ticket-polar:after{right:0}
-.ticket-cab{font-size:10px;letter-spacing:.24em;color:#e8c978}
-.ticket-marca{margin:10px 0 0;font-family:Georgia,serif;font-weight:bold;font-size:clamp(27px,8vw,37px);line-height:1;color:#fff1c7;text-shadow:0 0 8px #eacb80,0 0 18px rgba(245,205,118,.65)}
-.ticket-sub{margin-top:8px;font-size:12px;letter-spacing:.2em;color:#e8c978}
-.ticket-linea{height:1px;margin:14px 0;background:repeating-linear-gradient(90deg,#d8b66c 0 5px,transparent 5px 9px)}
-.ticket-datos{display:grid;grid-template-columns:1fr 1fr;gap:12px 8px;text-align:left}
-.ticket-datos small{display:block;font-size:9px;letter-spacing:.18em;color:#d7bd82}
-.ticket-datos strong{display:block;margin-top:3px;font-size:12px;line-height:1.25;color:#fff4d5}
-.ticket-pie{margin-top:16px;padding-top:9px;border-top:1px solid rgba(216,182,108,.55);font-size:9px;letter-spacing:.12em;color:#e8c978}
-@keyframes ticketGlow{to{box-shadow:inset 0 0 28px rgba(242,204,119,.34),0 0 30px rgba(240,196,94,.55)}}
+#pc{width:100%;max-width:390px;max-height:92vh;overflow:auto;background:linear-gradient(155deg,#172b32,#08141b);border:1px solid var(--oro);border-radius:20px;padding:20px;text-align:center;box-shadow:0 0 30px rgba(246,196,83,.25)}
+#pc h3{margin:0 0 12px;font-size:28px;color:var(--oro)}
+#pc p{margin:0 0 14px;font-size:15px;line-height:1.5;color:#fff4e0}
+.solicitud-boleto{text-align:left}
+.solicitud-boleto label{display:block;margin:15px 0 8px;color:#f5d991;font-weight:700;font-size:14px}
+.solicitud-boleto input{box-sizing:border-box;width:100%;padding:14px;border:2px solid #d6b66b;border-radius:12px;background:#fff;color:#15232a;font-size:18px;letter-spacing:.08em;outline:none}
+.solicitud-boleto input:focus{box-shadow:0 0 0 4px rgba(214,182,107,.2)}
+.solicitud-boleto .nota-boleto{margin-top:12px;font-size:13px;color:#d4dfdc}
+.solicitud-boleto .enviar-wa{margin-top:18px;text-align:center;background:#168b4b;color:#fff;border-radius:999px}

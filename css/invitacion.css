@@ -92,3 +92,5 @@
 #copyright{position:relative;z-index:2}
 .santa-status{margin:0 0 10px;color:#f5d991;font-size:14px;text-align:center}
 #vsanta{display:block}
+
+.invitacion-destinatarios{margin:0 0 12px;color:#ffe8ad;font-size:clamp(19px,5vw,25px);line-height:1.2}

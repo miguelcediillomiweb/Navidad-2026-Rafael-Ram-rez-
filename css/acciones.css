@@ -13,7 +13,7 @@
 
 
 /* Botón de salida */
-.salir-invitacion{display:block;margin:18px auto 8px;padding:13px 22px;border:2px solid #f6c453;border-radius:999px;background:linear-gradient(135deg,#a90018,#e32936,#087a42);color:#fff;font-weight:800;font-size:clamp(14px,4vw,17px);letter-spacing:.3px;box-shadow:0 0 15px #f6c45388;animation:salirPulso 1.8s ease-in-out infinite;cursor:pointer}
+.salir-invitacion{display:block;box-sizing:border-box;width:100%;max-width:none;margin:18px 0 10px;padding:16px 18px;border:2px solid #f6c453;border-radius:16px;background:linear-gradient(100deg,#a90018,#e32936 48%,#087a42);color:#fff;font-weight:800;font-size:clamp(15px,4.2vw,18px);letter-spacing:.3px;text-align:center;box-shadow:0 0 15px #f6c45388;animation:salirPulso 1.8s ease-in-out infinite;cursor:pointer;position:relative;z-index:2}
 @keyframes salirPulso{0%,100%{transform:scale(1);box-shadow:0 0 10px #f6c45366}50%{transform:scale(1.055);box-shadow:0 0 23px #f6c453cc}}
 #pop.despedida-activa{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:22px;background:radial-gradient(ellipse at center,#164b37 0%,#061d19 62%,#020908 100%);opacity:1;visibility:visible}
 #pop.despedida-activa #pc{position:relative;z-index:2;width:min(100%,560px);text-align:center;padding:clamp(22px,6vw,38px) 20px;border:2px solid #f6d77a;border-radius:24px;background:linear-gradient(145deg,#fff9e8,#e5f8e9);color:#17452f;box-shadow:0 0 35px #f8d56b88;animation:mensajeNavidad .8s ease both}

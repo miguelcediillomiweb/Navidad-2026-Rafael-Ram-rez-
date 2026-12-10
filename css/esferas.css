@@ -41,3 +41,13 @@
 .subesfera-detalle[hidden]{display:none}
 
 .actividad-esfera ul{list-style:disc;padding-left:20px}.actividad-esfera li{line-height:1.55;margin-bottom:8px}
+
+/* Programa en texto normal, con participaciones de grupo dentro del punto 6. */
+#esf{display:block;margin:0}
+.programa-ordenado{counter-reset:programa;list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.programa-ordenado>li{counter-increment:programa;position:relative;padding:15px 14px 14px 48px;border:1px solid rgba(246,196,83,.55);border-radius:14px;background:linear-gradient(120deg,rgba(65,28,20,.88),rgba(9,24,22,.94));box-shadow:0 0 14px rgba(246,196,83,.12);text-align:left}
+.programa-ordenado>li:before{content:counter(programa);position:absolute;left:12px;top:14px;width:26px;height:26px;display:grid;place-items:center;border-radius:50%;background:#f6c453;color:#24170b;font-weight:900}
+.programa-ordenado h4{margin:0 0 8px;color:#ffe09a;font:700 clamp(19px,5vw,23px)/1.2 "Mountains of Christmas",Georgia,serif}
+.programa-ordenado ul{margin:0;padding-left:18px;color:#fff8e9;font:14px/1.5 system-ui,sans-serif}
+.programa-ordenado ul li{margin:0 0 6px}
+.programa-ordenado ul li:last-child{margin-bottom:0}

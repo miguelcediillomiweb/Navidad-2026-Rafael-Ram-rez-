@@ -44,6 +44,8 @@
         '<p class="despedida-texto">Que la alegría de estas fiestas ilumine cada hogar, que nunca falten la salud, la unión, la esperanza y muchas razones para sonreír. 🌟🎁</p>' +
         '<p class="despedida-texto">A nuestros queridos alumnos y a sus familias: gracias por ser parte de esta gran comunidad escolar. Que el Año Nuevo llegue lleno de sueños, aprendizajes y bendiciones. ❤️☃️</p>' +
         '<p class="despedida-firma">Con cariño,<br>Profesores y personal administrativo<br>de la Escuela Primaria Rafael Ramírez</p>' +
+        '<div class="santa-final-cruce" aria-hidden="true"><img src="assets/img/santa-cruzando.png" alt="" onerror="this.style.display=\'none\'"></div>' +
+        '<audio id="risa-santa-final" src="audio/santa-risa.mp3" preload="auto"></audio>' +
         '<p class="despedida-contador">La magia de esta invitación se despedirá en unos segundos… ❄️</p>';
       ventana.classList.remove('tv-apagando');
       ventana.classList.add('despedida-activa');
@@ -58,6 +60,8 @@
         copo.style.opacity = (.35 + Math.random() * .65);
         ventana.appendChild(copo);
       }
+      var risaSanta = document.getElementById('risa-santa-final');
+      if (risaSanta) { risaSanta.volume = 0.85; var reproduccion = risaSanta.play(); if (reproduccion && reproduccion.catch) reproduccion.catch(function () {}); }
       window.setTimeout(function () {
         ventana.classList.add('tv-apagando');
         window.setTimeout(function () {
@@ -71,7 +75,7 @@
           cierre.style.cssText = 'position:fixed;inset:0;background:#000;z-index:10000;';
           document.body.appendChild(cierre);
         }, 900);
-      }, 8000);
+      }, 15000);
     });
   }
   var frase = document.getElementById('frase-grinch');

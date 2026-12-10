@@ -18,20 +18,19 @@
   ];
   var indice = 0;
 
-  // Detener el audio al abandonar la invitación, cerrar la pestaña o salir de la app.
-  function detenerMusica() {
-    var audio = document.getElementById('musica-fondo');
-    if (!audio) return;
-    audio.pause();
-    try { audio.currentTime = 0; } catch (e) {}
+  function detenerTodosLosMedios() {
+    document.querySelectorAll('audio, video').forEach(function (medio) {
+      medio.pause();
+      try { medio.currentTime = 0; } catch (e) {}
+    });
   }
-  window.addEventListener('pagehide', detenerMusica);
-  window.addEventListener('beforeunload', detenerMusica);
+  window.addEventListener('pagehide', detenerTodosLosMedios);
+  window.addEventListener('beforeunload', detenerTodosLosMedios);
   document.addEventListener('visibilitychange', function () {
-    if (document.visibilityState === 'hidden') detenerMusica();
+    if (document.visibilityState === 'hidden') detenerTodosLosMedios();
   });
 
-  // Despedida final: mensaje navideño, nieve y apagado de televisión antigua.
+  // Despedida: 10 segundos completos de lectura y después apagado de TV.
   var botonSalir = document.getElementById('salir-invitacion');
   var ventana = document.getElementById('pop');
   var panel = document.getElementById('pc');
@@ -43,8 +42,7 @@
         '<p class="despedida-texto">Que la alegría de estas fiestas ilumine cada hogar, que nunca falten la salud, la unión, la esperanza y muchas razones para sonreír. 🌟🎁</p>' +
         '<p class="despedida-texto">A nuestros queridos alumnos y a sus familias: gracias por ser parte de esta gran comunidad escolar. Que el Año Nuevo llegue lleno de sueños, aprendizajes y bendiciones. ❤️☃️</p>' +
         '<p class="despedida-firma">Con cariño,<br>Profesores y personal administrativo</p>' +
-        '<img class="santa-final-cruce" id="santa-final-gif" src="assets/img/santa.gif" alt="Santa Claus cruzando la pantalla">' +
-        '<p class="despedida-contador">La magia de esta invitación se despedirá en unos segundos… ❄️</p>';
+        '<p class="despedida-contador">Gracias por acompañarnos. ¡Felices fiestas! ❄️</p>';
       ventana.classList.remove('tv-apagando');
       ventana.classList.add('despedida-activa');
       ventana.setAttribute('aria-hidden', 'false');
@@ -58,21 +56,11 @@
         copo.style.opacity = (.35 + Math.random() * .65);
         ventana.appendChild(copo);
       }
-      var audioRisa = new Audio('audio/risa.mp3');
-      audioRisa.volume = 0.9;
-      var reproduccionRisa = audioRisa.play();
-      if (reproduccionRisa && reproduccionRisa.catch) reproduccionRisa.catch(function () {});
-      window.setTimeout(function () { audioRisa.pause(); audioRisa.currentTime = 0; }, 11000);
-      var musicaFinal = document.getElementById('musica-fondo');
-      if (musicaFinal) {
-        musicaFinal.volume = 0.35;
-        var musicaReproduccion = musicaFinal.play();
-        if (musicaReproduccion && musicaReproduccion.catch) musicaReproduccion.catch(function () {});
-      }
+
       window.setTimeout(function () {
         document.documentElement.classList.add('tv-apagando-web');
         window.setTimeout(function () {
-          document.querySelectorAll('audio, video').forEach(function (medio) { medio.pause(); try { medio.currentTime = 0; } catch (e) {} });
+          detenerTodosLosMedios();
           document.documentElement.classList.remove('tv-apagando-web');
           document.body.innerHTML = '';
           document.body.style.cssText = 'margin:0;min-height:100vh;background:#000;overflow:hidden;';
@@ -81,10 +69,11 @@
           cierre.id = 'pantalla-cerrada';
           cierre.style.cssText = 'position:fixed;inset:0;background:#000;z-index:10000;';
           document.body.appendChild(cierre);
-        }, 4000);
-      }, 11000);
+        }, 2200);
+      }, 10000);
     });
   }
+
   var frase = document.getElementById('frase-grinch');
   if (!frase) return;
   window.setInterval(function () {

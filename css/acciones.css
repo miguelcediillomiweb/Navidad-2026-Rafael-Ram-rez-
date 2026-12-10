@@ -1,56 +1,12 @@
-.bt{display:block;width:100%;margin-top:9px;padding:12px 14px;border:0;border-radius:12px;font:600 16px system-ui,sans-serif;text-align:left;cursor:pointer;background:var(--oro);color:#1a1200}
-.bt.v{background:transparent;color:var(--crema);border:2px solid #3bd16f}
-.bt.c{text-align:center;margin-top:16px}
-#pop{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(0,0,0,.84)}
-#pop.on{display:flex}
-#pc{width:100%;max-width:390px;max-height:92vh;overflow:auto;background:linear-gradient(155deg,#172b32,#08141b);border:1px solid var(--oro);border-radius:20px;padding:20px;text-align:center;box-shadow:0 0 30px rgba(246,196,83,.25)}
-#pc h3{margin:0 0 12px;font-size:28px;color:var(--oro)}
-#pc p{margin:0 0 14px;font-size:15px;line-height:1.5;color:#fff4e0}
-.solicitud-boleto{text-align:left}
-.solicitud-boleto label{display:block;margin:15px 0 8px;color:#f5d991;font-weight:700;font-size:14px}
-.solicitud-boleto input{box-sizing:border-box;width:100%;padding:14px;border:2px solid #d6b66b;border-radius:12px;background:#fff;color:#15232a;font-size:18px;letter-spacing:.08em;outline:none}
-.solicitud-boleto input:focus{box-shadow:0 0 0 4px rgba(214,182,107,.2)}
-.solicitud-boleto .nota-boleto{margin-top:12px;font-size:13px;color:#d4dfdc}
-.solicitud-boleto .enviar-wa{margin-top:18px;text-align:center;background:#168b4b;color:#fff;border-radius:999px}
-
-/* Experiencia de regalo de Santa Claus */
-#pop.pop-regalo{padding:0;background:#030812f2}
-#pop.pop-regalo #pc{position:relative;width:100%;height:100%;max-width:none;max-height:none;overflow:auto;padding:0;border:0;border-radius:0;text-align:center;background:radial-gradient(ellipse at 80% 10%,#233c5c 0,#0b1a2d 48%,#080c15 100%);box-shadow:none}
-#pop.pop-regalo #pc>h3,#pop.pop-regalo #pc>.bt.c{display:none}
-.flujo-navidad{position:relative;min-height:100%;padding:22px 16px 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;overflow:hidden;color:#fff4d9}
-.regalo-cerrar{position:fixed;z-index:5;right:14px;top:14px;width:38px;height:38px;border:1px solid #d7b76b;border-radius:50%;background:#08172add;color:#fff;font-size:19px}
-.regalo-cielo{position:absolute;inset:0;pointer-events:none;overflow:hidden;color:#fff3c2}
-.regalo-cielo span{position:absolute;animation:brillo-regalo 3s ease-in-out infinite alternate}
-.regalo-cielo span:nth-child(1){left:8%;top:12%;font-size:22px}.regalo-cielo span:nth-child(2){right:12%;top:24%;font-size:26px}.regalo-cielo span:nth-child(3){left:18%;top:55%;font-size:15px}.regalo-cielo span:nth-child(4){right:22%;top:64%;font-size:20px}
-@keyframes brillo-regalo{to{opacity:.2;transform:scale(.65) rotate(45deg)}}
-.regalo-titulo,.regalo-sala,.regalo-instruccion,.regalo-accion,.regalo-formulario,.regalo-pie{position:relative;z-index:1}
-.regalo-santa{font-size:38px;display:block;filter:drop-shadow(0 0 12px #ffcf72)}
-.regalo-kicker{font:700 11px system-ui,sans-serif;letter-spacing:3px;color:#e6c77e;margin:4px 0!important}
-.regalo-titulo h2{font:700 clamp(27px,6vw,43px) Georgia,serif;color:#ffdf91;line-height:1.06;text-shadow:0 2px 12px #000;margin:5px auto 8px;max-width:620px}
-.regalo-sub{font-size:14px!important;color:#e9e0cf!important}
-.regalo-sala{width:min(100%,680px);height:clamp(245px,42vh,360px);border:1px solid #92724a;border-radius:18px;overflow:hidden;background:linear-gradient(180deg,#0a1b31 0%,#1a3040 55%,#261b18 56%,#110d0c 100%);box-shadow:inset 0 0 55px #000b,0 12px 30px #0008}
-.regalo-ventana{position:absolute;left:7%;top:7%;width:22%;height:28%;border:7px solid #4b352b;background:linear-gradient(#071329,#244466);border-radius:7px;color:#fff;font-size:26px;padding-top:10px}
-.regalo-chimenea{position:absolute;left:7%;bottom:14%;width:39%;height:53%;background:linear-gradient(90deg,#4b3026,#80604a,#40271e);border:7px ridge #8a654b;border-bottom:12px solid #38231c;box-shadow:0 0 18px #000}
-.regalo-repisas{position:absolute;top:-14px;left:-8px;right:-8px;height:17px;background:linear-gradient(#a47b53,#4a3021);border-radius:4px}
-.regalo-hueco{position:absolute;inset:15% 13% 0;background:radial-gradient(ellipse at 50% 100%,#171314,#05070a 65%);border:5px solid #241a18;border-bottom:0;border-radius:45% 45% 0 0}
-.regalo-botas{position:absolute;top:-30px;right:0;left:0;font-size:20px;z-index:2;filter:grayscale(.25)}
-.regalo-arbol{position:absolute;right:4%;bottom:10%;font-size:clamp(105px,27vw,185px);filter:brightness(.68) drop-shadow(0 0 12px #d7a944);transform-origin:bottom;transition:filter 1s}
-.regalo-piso{position:absolute;bottom:0;left:0;right:0;height:12%;background:linear-gradient(#533729,#1b1110)}
-.regalo-caja{position:absolute;z-index:2;bottom:8%;left:18%;border:0;background:transparent;font-size:clamp(60px,15vw,95px);opacity:0;transform:translateY(100px) scale(.45);transition:transform .9s cubic-bezier(.2,.9,.25,1.3),opacity .45s;filter:drop-shadow(0 0 15px #ffc34f);cursor:pointer}
-.regalo-caja.visible{opacity:1;transform:translateY(0) scale(1)}
-.regalo-caja.abierto{transform:translateY(-12px) scale(1.28) rotate(-9deg);filter:drop-shadow(0 0 30px #ffdf85)}
-.regalo-aparecio .regalo-arbol{filter:brightness(1.15) drop-shadow(0 0 26px #ffcf59);animation:luces-regalo 1.5s infinite alternate}
-@keyframes luces-regalo{to{filter:brightness(1.5) drop-shadow(0 0 34px #ffd15a)}}
-.regalo-instruccion{font-weight:700;color:#ffe2a0;text-shadow:0 2px 8px #000;font-size:15px}
-.regalo-accion{max-width:320px;text-align:center;background:linear-gradient(#df4033,#94151d);color:white;border:1px solid #ffe3a1;border-radius:999px;box-shadow:0 0 22px #ffbd4a77}
-.regalo-formulario{width:min(100%,480px);padding:19px;border:2px solid #d6b66b;border-radius:17px;background:linear-gradient(140deg,#fff1d2,#d8b879);color:#23351f;box-shadow:0 10px 30px #0008}
-.regalo-formulario[hidden]{display:none}
-.regalo-formulario h3{font:700 25px Georgia,serif;color:#1b5635;margin:0 0 8px}
-.regalo-formulario p{color:#263927!important;margin-bottom:10px!important}
-.regalo-formulario label{display:block;text-align:left;font:700 14px system-ui,sans-serif;margin:12px 0 6px;color:#28412b}
-.regalo-formulario input{width:100%;box-sizing:border-box;padding:14px;border:2px solid #54744e;border-radius:11px;background:#fff;color:#18251a;font:18px system-ui,sans-serif;letter-spacing:2px}
-.regalo-formulario .regalo-error{color:#a01919!important;font-size:13px!important;margin:6px 0!important}
-.regalo-formulario .enviar-wa{background:linear-gradient(#1b9d58,#086034);color:white;text-align:center;border-radius:999px}
-.regalo-formulario small{display:block;color:#354331;font:12px/1.45 system-ui,sans-serif;margin-top:10px}
-.regalo-pie{font:11px system-ui,sans-serif;color:#bba982;margin:6px 0 0!important}
-@media(max-width:520px){.flujo-navidad{justify-content:flex-start;padding-top:48px}.regalo-sala{height:270px}.regalo-chimenea{left:4%;width:43%}.regalo-arbol{right:0}.regalo-caja{left:13%}.regalo-titulo h2{max-width:330px}}
+/* Frases rotativas y emojis animados del Grinch */
+.frase-saliendo{opacity:0;transform:translateY(7px) scale(.97);transition:opacity .22s,transform .22s}
+.frase-entra{animation:fraseGrinchEntra .45s ease both}
+@keyframes fraseGrinchEntra{from{opacity:0;transform:translateY(9px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+#fin .bub.nube p.saludo-grinch{min-height:3.1em;display:flex;align-items:center;justify-content:center;text-align:center;font-size:clamp(20px,5vw,25px);line-height:1.2}
+#fin .grinch-emojis{display:flex;justify-content:space-around;align-items:center;margin:8px 0 0!important;font-size:21px}
+#fin .grinch-emojis span{display:inline-block;animation:emojiGrinch 1.8s ease-in-out infinite}
+#fin .grinch-emojis span:nth-child(2){animation-delay:.25s}
+#fin .grinch-emojis span:nth-child(3){animation-delay:.5s}
+#fin .grinch-emojis span:nth-child(4){animation-delay:.75s}
+@keyframes emojiGrinch{0%,100%{transform:translateY(0) rotate(-8deg) scale(1)}50%{transform:translateY(-8px) rotate(8deg) scale(1.16)}}
+@media(prefers-reduced-motion:reduce){.frase-entra,#fin .grinch-emojis span{animation:none}}

@@ -25,6 +25,8 @@
   if (botonSalir && ventana && panel) {
     botonSalir.addEventListener('click', function () {
       if (ventana.classList.contains('despedida-activa')) return;
+      var musicaFondo = document.getElementById('musica-fondo');
+      if (musicaFondo) { musicaFondo.pause(); musicaFondo.currentTime = 0; }
       panel.innerHTML =
         '<h2 class="despedida-titulo">🎄 ¡Feliz Navidad! ✨</h2>' +
         '<p class="despedida-texto">Que la alegría de estas fiestas ilumine cada hogar, que nunca falten la salud, la unión, la esperanza y muchas razones para sonreír. 🌟🎁</p>' +

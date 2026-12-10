@@ -8,11 +8,8 @@ App.nombre = function () {
     : (q || h || CONFIG.NOMBRE_DEFECTO);
   document.getElementById('nm').textContent = nombre;
   document.getElementById('lu').textContent = CONFIG.LUGAR;
-  var fecha = new Date(CONFIG.FECHA);
-  if (!isNaN(fecha.getTime())) {
-    document.getElementById('fe').textContent = '17 de diciembre de 2026';
-    document.getElementById('ho').textContent = '6:00 p. m.';
-  }
+  document.getElementById('fe').textContent = CONFIG.FECHA_TEXTO;
+  document.getElementById('ho').textContent = CONFIG.HORA_TEXTO;
 };
 
 App.cuenta = function () {

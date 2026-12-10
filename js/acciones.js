@@ -18,6 +18,19 @@
   ];
   var indice = 0;
 
+  // Detener el audio al abandonar la invitación, cerrar la pestaña o salir de la app.
+  function detenerMusica() {
+    var audio = document.getElementById('musica-fondo');
+    if (!audio) return;
+    audio.pause();
+    try { audio.currentTime = 0; } catch (e) {}
+  }
+  window.addEventListener('pagehide', detenerMusica);
+  window.addEventListener('beforeunload', detenerMusica);
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') detenerMusica();
+  });
+
   // Despedida final: mensaje navideño, nieve y apagado de televisión antigua.
   var botonSalir = document.getElementById('salir-invitacion');
   var ventana = document.getElementById('pop');
@@ -25,8 +38,7 @@
   if (botonSalir && ventana && panel) {
     botonSalir.addEventListener('click', function () {
       if (ventana.classList.contains('despedida-activa')) return;
-      var musicaFondo = document.getElementById('musica-fondo');
-      if (musicaFondo) { musicaFondo.pause(); musicaFondo.currentTime = 0; }
+      detenerMusica();
       panel.innerHTML =
         '<h2 class="despedida-titulo">🎄 ¡Feliz Navidad! ✨</h2>' +
         '<p class="despedida-texto">Que la alegría de estas fiestas ilumine cada hogar, que nunca falten la salud, la unión, la esperanza y muchas razones para sonreír. 🌟🎁</p>' +

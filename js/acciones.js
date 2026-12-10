@@ -58,18 +58,36 @@
       }
 
       window.setTimeout(function () {
-        document.documentElement.classList.add('tv-apagando-web');
-        window.setTimeout(function () {
-          detenerTodosLosMedios();
-          document.documentElement.classList.remove('tv-apagando-web');
-          document.body.innerHTML = '';
-          document.body.style.cssText = 'margin:0;min-height:100vh;background:#000;overflow:hidden;';
-          document.body.classList.add('invitacion-cerrada');
-          var cierre = document.createElement('div');
-          cierre.id = 'pantalla-cerrada';
-          cierre.style.cssText = 'position:fixed;inset:0;background:#000;z-index:10000;';
-          document.body.appendChild(cierre);
-        }, 2200);
+        // Recuperar la risa de Santa al terminar la lectura del mensaje final.
+        var risaSanta = document.createElement('audio');
+        risaSanta.id = 'risa-santa-final';
+        risaSanta.preload = 'auto';
+        risaSanta.src = 'audio/risa.mp3?v=20261210-21';
+        document.body.appendChild(risaSanta);
+
+        var cierreIniciado = false;
+        function cerrarConEfectoTV() {
+          if (cierreIniciado) return;
+          cierreIniciado = true;
+          document.documentElement.classList.add('tv-apagando-web');
+          window.setTimeout(function () {
+            detenerTodosLosMedios();
+            document.documentElement.classList.remove('tv-apagando-web');
+            document.body.innerHTML = '';
+            document.body.style.cssText = 'margin:0;min-height:100vh;background:#000;overflow:hidden;';
+            document.body.classList.add('invitacion-cerrada');
+            var cierre = document.createElement('div');
+            cierre.id = 'pantalla-cerrada';
+            cierre.style.cssText = 'position:fixed;inset:0;background:#000;z-index:10000;';
+            document.body.appendChild(cierre);
+          }, 2200);
+        }
+
+        risaSanta.addEventListener('ended', cerrarConEfectoTV, { once: true });
+        risaSanta.addEventListener('error', cerrarConEfectoTV, { once: true });
+        risaSanta.play().catch(cerrarConEfectoTV);
+        // Respaldo por si el navegador no dispara ended.
+        window.setTimeout(cerrarConEfectoTV, 6000);
       }, 10000);
     });
   }

@@ -68,7 +68,7 @@ App.boleto = function () {
       'Que el Año Nuevo llegue con salud, alegría y nuevas ilusiones. 🌟🎁\n\n' +
       '🎟️ Tu invitación para: ' + destinatario + '\n' +
       '🎄 ENCENDIDA DEL ÁRBOL NAVIDEÑO 🎄\n' +
-      '📅 17 de diciembre de 2026\n🕕 6:00 p. m.\n📍 Escuela Primaria Rafael Ramírez\n\n' +
+      '📅 10 de diciembre de 2026\n🕕 6:30 p. m.\n📍 Escuela Primaria Rafael Ramírez\n\n' +
       'Consulta tu invitación personalizada aquí: ' + window.location.href + '\n\n' +
       '¡Te esperamos para compartir una noche llena de luz y alegría! 🎅❄️✨';
     var url = 'https://wa.me/52' + numero + '?text=' + encodeURIComponent(mensaje);

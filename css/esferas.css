@@ -39,3 +39,5 @@
 .subesferas-grupo{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px}
 .subesfera-detalle{font:700 14px/1.4 system-ui,sans-serif}
 .subesfera-detalle[hidden]{display:none}
+
+.actividad-esfera ul{list-style:disc;padding-left:20px}.actividad-esfera li{line-height:1.55;margin-bottom:8px}

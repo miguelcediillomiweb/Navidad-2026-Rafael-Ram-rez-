@@ -1,5 +1,11 @@
-// Frases del Grinch: cambian automáticamente cada cuatro segundos.
+// Grinch: imagen visible, frases rotativas y emojis animados.
 (function () {
+  var imagen = document.getElementById('grinch');
+  if (imagen && window.CONFIG && CONFIG.IMG_GRINCH) {
+    imagen.src = CONFIG.IMG_GRINCH;
+    imagen.alt = 'El Grinch saludando';
+  }
+
   var frases = [
     '«¡Odio la Navidad!»',
     '«¡Qué fastidio! ¡Otra vez Navidad!»',

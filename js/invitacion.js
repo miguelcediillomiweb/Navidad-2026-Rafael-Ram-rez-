@@ -6,7 +6,7 @@ App.nombre = function () {
   var nombre = escuela
     ? 'Alumnos y padres de familia de la Escuela Rafael Ramírez'
     : (q || h || CONFIG.NOMBRE_DEFECTO);
-  document.getElementById('nm').textContent = nombre;
+  document.getElementById('nm').textContent = CONFIG.TITULO || nombre;
   document.getElementById('lu').textContent = CONFIG.LUGAR;
   document.getElementById('fe').textContent = CONFIG.FECHA_TEXTO;
   document.getElementById('ho').textContent = CONFIG.HORA_TEXTO;

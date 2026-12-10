@@ -1,12 +1,12 @@
-// DATOS DEL EVENTO Y PROGRAMA NAVIDEÑO.
+// DATOS DEL EVENTO Y PROGRAMA NAVIDEÑO. Programa de ocho momentos y participaciones en texto.
 window.App = window.App || {};
 window.CONFIG = {
-  FECHA: '2026-12-10T18:30:00-06:00',
-  FECHA_TEXTO: 'Jueves 10 de diciembre de 2026',
-  HORA_TEXTO: '6:30 p. m.',
+  FECHA: '2026-12-17T18:00:00-06:00',
+  FECHA_TEXTO: 'Jueves 17 de diciembre de 2026',
+  HORA_TEXTO: '6:00 p. m.',
   LUGAR: 'Nuestro plantel',
   NOMBRE_DEFECTO: 'Comunidad escolar',
-  TITULO: 'Escuela Rafael Ramírez tiene el gusto de invitarte a nuestro encendido del árbol navideño',
+  TITULO: 'Escuela Rafael Ramírez',
   COLORES: ['#ff3b3b', '#ffd23f', '#3bd16f', '#3ba7ff', '#ff7bd0'],
   VIDEO: 'assets/video/santa.mp4',
   IMG_ESFERA: 'assets/img/esfera.png',

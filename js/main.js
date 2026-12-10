@@ -30,6 +30,37 @@ iniciarModulo('esferas');
   }
 
   var pulsado = false;
+  var musica = document.getElementById('musica-fondo');
+  var videoSanta = document.getElementById('vsanta');
+
+  function iniciarMusica() {
+    if (!musica) return;
+    musica.volume = 0.35;
+    var reproduccion = musica.play();
+    if (reproduccion && typeof reproduccion.catch === 'function') {
+      reproduccion.catch(function (error) {
+        console.warn('No se pudo iniciar la música de fondo:', error);
+      });
+    }
+  }
+
+  function reanudarMusica() {
+    if (!musica) return;
+    var reproduccion = musica.play();
+    if (reproduccion && typeof reproduccion.catch === 'function') {
+      reproduccion.catch(function (error) {
+        console.warn('El navegador no permitió reanudar la música:', error);
+      });
+    }
+  }
+
+  if (videoSanta && musica) {
+    videoSanta.addEventListener('play', function () {
+      musica.pause();
+    });
+    videoSanta.addEventListener('ended', reanudarMusica);
+    videoSanta.addEventListener('error', reanudarMusica);
+  }
   function continuar() {
     if (pantalla.dataset.finalizada === 'si') return;
     pantalla.dataset.finalizada = 'si';
@@ -62,6 +93,7 @@ iniciarModulo('esferas');
     if (pulsado) return;
     pulsado = true;
     evento.preventDefault();
+    iniciarMusica();
     boton.setAttribute('aria-pressed', 'true');
     marco.classList.add('on');
     pantalla.classList.add('on');

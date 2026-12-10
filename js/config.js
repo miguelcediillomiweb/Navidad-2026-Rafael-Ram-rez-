@@ -4,7 +4,7 @@ window.CONFIG = {
   FECHA: '2026-12-10T18:30:00-06:00',
   FECHA_TEXTO: 'Jueves 10 de diciembre de 2026',
   HORA_TEXTO: '6:30 p. m.',
-  LUGAR: 'Escuela Primaria Rafael Ramírez',
+  LUGAR: 'Nuestro plantel',
   NOMBRE_DEFECTO: 'Comunidad escolar',
   TITULO: 'Escuela Rafael Ramírez tiene el gusto de invitarte a nuestro encendido del árbol navideño',
   COLORES: ['#ff3b3b', '#ffd23f', '#3bd16f', '#3ba7ff', '#ff7bd0'],

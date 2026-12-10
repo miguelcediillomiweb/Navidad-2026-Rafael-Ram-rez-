@@ -41,17 +41,17 @@ App.boleto = function () {
   enviar.className = 'bt enviar-wa';
   enviar.textContent = 'Abrir WhatsApp y obtener invitación';
   enviar.onclick = function () {
-    var numero = input.value.replace(/\\D/g, '');
-    if (!/^\\d{10}$/.test(numero)) {
+    var numero = input.value.replace(/\D/g, '');
+    if (!/^\d{10}$/.test(numero)) {
       error.textContent = 'Escribe los 10 dígitos de tu número de WhatsApp.';
       input.focus();
       return;
     }
-    var mensaje = '🎄✨ ¡Mi invitación a la Encendida del Árbol! ✨🎄\\n\\n' +
-      'La Escuela Primaria Rafael Ramírez te invita a compartir esta noche de luz, música y alegría.\\n' +
-      '📅 17 de diciembre de 2026\\n' +
-      '🕕 6:00 p. m.\\n' +
-      '📍 Escuela Primaria Rafael Ramírez\\n\\n' +
+    var mensaje = '🎄✨ ¡Mi invitación a la Encendida del Árbol! ✨🎄\n\n' +
+      'La Escuela Primaria Rafael Ramírez te invita a compartir esta noche de luz, música y alegría.\n' +
+      '📅 17 de diciembre de 2026\n' +
+      '🕕 6:00 p. m.\n' +
+      '📍 Escuela Primaria Rafael Ramírez\n\n' +
       '🎟️ Consulta la invitación y los detalles aquí: ' + window.location.href;
     var url = 'https://wa.me/52' + numero + '?text=' + encodeURIComponent(mensaje);
     window.location.href = url;

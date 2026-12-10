@@ -71,3 +71,24 @@
 #copyright p:first-child{font-size:clamp(22px,6vw,29px);color:#fff;text-shadow:0 0 6px #fff,0 0 13px #f6c453,0 0 24px #f6c453;animation:copyrightLED 2s ease-in-out infinite alternate}
 @keyframes copyrightLED{to{text-shadow:0 0 10px #fff,0 0 20px #f6c453,0 0 34px #f6c453}}
 @keyframes nubeFlota{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+/* Presentación navideña para fecha, hora y ubicación */
+.dat-navidad{gap:12px;margin-top:24px}
+.dat-navidad>div{position:relative;overflow:hidden;padding:13px 14px 14px 17px;border:1px solid rgba(246,196,83,.42);border-left:4px solid var(--oro);border-radius:13px;background:linear-gradient(110deg,rgba(72,35,15,.76),rgba(17,26,36,.9));box-shadow:inset 0 0 16px rgba(246,196,83,.08),0 5px 18px rgba(0,0,0,.22)}
+.dat-navidad>div:after{content:"";position:absolute;right:-20px;top:-28px;width:85px;height:85px;border:1px solid rgba(246,196,83,.2);border-radius:50%;box-shadow:0 0 0 9px rgba(246,196,83,.035),0 0 0 18px rgba(246,196,83,.025)}
+.dat-navidad b{font-size:11px;letter-spacing:.18em;color:#f3d58d}
+.dat-navidad span{display:block;margin-top:5px;font-family:"Mountains of Christmas",Georgia,serif;font-size:clamp(22px,6vw,29px);line-height:1.12;font-weight:700;color:#fff4d0;text-shadow:0 0 8px rgba(246,196,83,.4)}
+.dat-navidad .dato-fecha{border-color:rgba(255,220,143,.75);background:linear-gradient(115deg,rgba(104,44,22,.92),rgba(35,25,26,.95))}
+.dat-navidad .dato-fecha span{font-size:clamp(25px,7vw,34px);color:#ffe8a9;text-shadow:0 0 8px #d99c3b,0 0 18px rgba(246,196,83,.55)}
+/* Nube y personaje en el bloque final */
+#fin{position:relative;align-items:center;justify-content:center;gap:12px;margin:48px -16px 0;padding:8px 4px 0}
+#fin img{width:clamp(118px,34vw,150px);max-height:190px;object-fit:contain;align-self:flex-end;filter:drop-shadow(0 0 9px rgba(74,230,112,.4))}
+#fin .bub.nube{flex:1;max-width:310px;min-width:0;margin:0 8px 12px 0;padding:18px 17px 16px;border:0;border-radius:30px;background:#fff;color:#173b25;box-shadow:0 5px 0 rgba(170,203,179,.45),0 0 18px rgba(255,255,255,.3);animation:nubeFlota 3s ease-in-out infinite}
+#fin .bub.nube:before{left:-7px;bottom:20px;width:18px;height:18px;background:#fff;border:0;border-radius:3px;transform:rotate(45deg)}
+#fin .bub.nube:after{content:"";position:absolute;top:-8px;right:34px;width:25px;height:25px;border-radius:50%;background:#fff;box-shadow:-23px 7px 0 1px #fff,15px 10px 0 2px #fff}
+#fin .bub.nube p{position:relative;z-index:1;color:#173b25;font-size:15px}
+#fin .bub.nube p.saludo-grinch{font-size:25px;color:#16803a;text-shadow:0 0 5px #b9f8c9,0 0 12px #6edc8c}
+#fin .bub.nube .bt{position:relative;z-index:2;text-align:center;background:#16803a;color:#fff;border-radius:999px}
+#copyright{position:relative;z-index:2}
+.santa-status{margin:0 0 10px;color:#f5d991;font-size:14px;text-align:center}
+#vsanta{display:block}

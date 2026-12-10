@@ -9,10 +9,10 @@
 <link rel="stylesheet" href="css/boton.css?v=20261209-3">
 <link rel="stylesheet" href="css/arbol.css?v=20261209-3">
 <link rel="stylesheet" href="css/luces.css?v=20261209-3">
-<link rel="stylesheet" href="css/invitacion.css?v=20261209-10">
-<link rel="stylesheet" href="css/esferas.css?v=20261209-10">
+<link rel="stylesheet" href="css/invitacion.css?v=20261209-11">
+<link rel="stylesheet" href="css/esferas.css?v=20261209-11">
 <link rel="stylesheet" href="css/santa.css?v=20261209-7">
-<link rel="stylesheet" href="css/acciones.css?v=20261209-10">
+<link rel="stylesheet" href="css/acciones.css?v=20261209-11">
 </head>
 <body>
 
@@ -43,10 +43,10 @@
     <p class="para r" style="transition-delay:2.2s">Para</p>
     <h2 id="nm" class="fd r" style="transition-delay:2.5s"></h2>
     <p class="tx r" style="transition-delay:3s">Tenemos el gusto de invitarlos a nuestra tradicional encendida del árbol navideño. Una noche de luz, música y alegría, con presentaciones, bailables y muchas sorpresas.</p>
-    <div class="dat r" style="transition-delay:3.7s">
-      <div><b>Fecha</b><span id="fe">Por confirmar</span></div>
-      <div><b>Hora</b><span id="ho">Por confirmar</span></div>
-      <div><b>Lugar</b><span id="lu"></span></div>
+    <div class="dat dat-navidad r" style="transition-delay:3.7s">
+      <div class="dato-fecha"><b>✦ FECHA DEL EVENTO ✦</b><span id="fe">Por confirmar</span></div>
+      <div class="dato-hora"><b>◷ HORA</b><span id="ho">Por confirmar</span></div>
+      <div class="dato-lugar"><b>⌖ LUGAR</b><span id="lu"></span></div>
     </div>
     <div id="cd" class="r" style="transition-delay:4.3s"></div>
 
@@ -71,16 +71,16 @@
     <!-- Video de Santa (se muestra solo si el archivo existe) -->
     <section id="santa" class="r" style="transition-delay:5.3s" hidden>
       <h3 class="fd">Santa tiene un mensaje para ti</h3>
-      <video id="vsanta" controls playsinline preload="auto"></video>
+      <p id="santa-status" class="santa-status" role="status">Preparando el mensaje de Santa…</p><video id="vsanta" controls playsinline preload="none"></video>
     </section>
 
     <!-- Grinch final + opciones -->
     <div id="fin" class="r" style="transition-delay:5.8s">
       <img id="grinch" alt="Grinch saludando">
       <div class="bub nube">
-        <p class="fd" style="font-size:24px;color:#f6c453">¡Hola!</p>
+        <p class="fd saludo-grinch">¡Hola! 🎄</p>
         <p>¿Ya tienes tu boleto de invitación? ¡Presiona aquí y obtén el tuyo!</p>
-        <button class="bt" onclick="App.boleto()">Obtener boleto de invitación</button>
+        <button class="bt" onclick="App.boleto()">Obtener mi boleto de invitación</button>
       </div>
     </div>
   </div>
@@ -90,13 +90,13 @@
 <!-- Ventana emergente (todo ocurre dentro de la página) -->
 <div id="pop" role="dialog" aria-modal="true" onclick="if(event.target===this)App.cerrar()"><div id="pc"></div></div>
 
-<script src="js/config.js?v=20261209-10"></script>
+<script src="js/config.js?v=20261209-11"></script>
 <script src="js/nieve.js?v=20261209-3"></script>
 <script src="js/luces.js?v=20261209-3"></script>
-<script src="js/invitacion.js?v=20261209-10"></script>
-<script src="js/santa.js?v=20261209-6"></script>
-<script src="js/acciones.js?v=20261209-10"></script>
-<script src="js/esferas.js?v=20261209-10"></script>
+<script src="js/invitacion.js?v=20261209-11"></script>
+<script src="js/santa.js?v=20261209-8"></script>
+<script src="js/acciones.js?v=20261209-11"></script>
+<script src="js/esferas.js?v=20261209-11"></script>
 <script src="js/arbol.js?v=20261209-3"></script>
 <script src="js/boton.js?v=20261209-3"></script>
 <script src="js/main.js?v=20261209-3"></script>

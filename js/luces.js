@@ -1,6 +1,6 @@
 // Luces LED que encienden el título palabra por palabra.
 App.luces = function (alTerminar) {
-  var t = document.getElementById('t'), ws = CONFIG.TITULO.split(' ');
+  var t = document.getElementById('t'), ws = (CONFIG.TEXTO_LUCES || CONFIG.TITULO).split(' ');
   ws.forEach(function (w, i) {
     var s = document.createElement('span'); s.className = 'w'; s.textContent = w;
     s.style.setProperty('--c', CONFIG.COLORES[i % CONFIG.COLORES.length]); t.appendChild(s);

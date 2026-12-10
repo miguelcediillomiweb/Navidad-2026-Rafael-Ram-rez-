@@ -25,3 +25,17 @@
 .actividad-esfera ul{margin:0;padding-left:19px;color:#fff8e9;font:14px/1.5 system-ui,sans-serif}
 .actividad-esfera li{margin:0 0 7px}
 .actividad-esfera li:last-child{margin-bottom:0}
+
+/* Movimiento continuo y destellos para invitar a tocar las esferas */
+.es{transform-origin:50% 8%;animation:esferaLlamada 2.6s ease-in-out infinite, esferaBrillo 1.8s ease-in-out infinite alternate}
+.esfera-item:nth-child(2n) .es{animation-delay:.35s,.2s}
+.es img{filter:drop-shadow(0 0 5px rgba(255,255,255,.28))}
+.es.seleccionada{animation:bal .8s ease-in-out, esferaBrillo 1s ease-in-out infinite alternate}
+@keyframes esferaLlamada{0%,100%{transform:rotate(0) translateY(0)}25%{transform:rotate(-5deg) translateY(-2px)}50%{transform:rotate(0) translateY(0)}75%{transform:rotate(5deg) translateY(-2px)}}
+@keyframes esferaBrillo{from{filter:drop-shadow(0 0 2px rgba(255,255,255,.35))}to{filter:drop-shadow(0 0 10px rgba(255,218,112,.95))}}
+.es-mini{width:54px;height:54px;flex:none}
+.es-mini .es-numero{font-size:19px}
+.subesferas-indicacion{margin:0 0 9px;color:#f6d98f;font-size:13px;text-align:center}
+.subesferas-grupo{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px}
+.subesfera-detalle{font:700 14px/1.4 system-ui,sans-serif}
+.subesfera-detalle[hidden]{display:none}

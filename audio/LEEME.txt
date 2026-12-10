@@ -1,0 +1,4 @@
+Coloca en esta carpeta el archivo de música de fondo con el nombre exacto: navidad.mp3
+
+Ruta esperada: audio/navidad.mp3
+Formato recomendado: MP3.

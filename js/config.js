@@ -1,9 +1,9 @@
 // DATOS DEL EVENTO Y PROGRAMA NAVIDEÑO. Programa de ocho momentos y participaciones en texto.
 window.App = window.App || {};
 window.CONFIG = {
-  FECHA: '2026-12-17T18:00:00-06:00',
-  FECHA_TEXTO: 'Jueves 17 de diciembre de 2026',
-  HORA_TEXTO: '6:00 p. m.',
+  FECHA: '2026-12-10T18:39:00-06:00',
+  FECHA_TEXTO: 'Jueves 10 de diciembre de 2026',
+  HORA_TEXTO: '6:39 p. m.',
   LUGAR: 'Nuestro plantel',
   NOMBRE_DEFECTO: 'Comunidad escolar',
   TITULO: 'Escuela Rafael Ramírez',

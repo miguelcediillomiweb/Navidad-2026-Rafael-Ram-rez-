@@ -25,7 +25,7 @@ App.boton = function (alTerminar) {
     b.setAttribute('aria-pressed', 'true');
     bw.classList.add('on');
     s1.classList.add('on');
-    if (eti) eti.textContent = '¡La magia está encendida!';
+    if (eti) eti.textContent = 'La magia ha comenzado';
 
     var continuar = function () {
       s1.style.opacity = '0';
